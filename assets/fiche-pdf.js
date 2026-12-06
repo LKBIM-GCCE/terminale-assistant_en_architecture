@@ -287,17 +287,6 @@
       if (k === 'table') { var d = tableData(el); table(doc, d.head, d.body, { firstBold: true, size: 9, zebra: true }); }
       if (k === 'box') { doc.y += 1; box(doc, el.dataset.titre || 'À retenir', runsOf(el.querySelector('p:last-child'))); doc.y += 1; }
     });
-    var acq = document.querySelectorAll('.acquis li');
-    if (acq.length) {
-      room(doc, 14 + acq.length * 5.5);
-      heading(doc, 'Je vérifie mes acquis');
-      acq.forEach(function (li) {
-        var cb = li.querySelector('input'), l = wrapRuns(doc, runsOf(li.querySelector('span') || li), CW - 10, 9.5);
-        room(doc, l.length * 4.2);
-        caseCochee(doc, M + 1, cb && cb.checked);
-        drawLines(doc, l, M + 7, 9.5); doc.y += 1.3;
-      });
-    }
     frames(doc);
     doc.save(nom(I, 'Synthese'));
   }
