@@ -30,13 +30,13 @@
   window.addEventListener('beforeprint', function () { document.querySelectorAll('textarea').forEach(grow); });
 
   // Champs texte, zones de texte, cases et boutons radio
-  document.querySelectorAll('input[data-store], textarea[data-store]').forEach(function (el) {
+  document.querySelectorAll('input[data-store], textarea[data-store], select[data-store]').forEach(function (el) {
     var k = el.getAttribute('data-store'), v = store.get(k);
     if (el.type === 'checkbox') { el.checked = v === '1'; el.addEventListener('change', function () { store.set(k, el.checked ? '1' : '0'); }); }
     else if (el.type === 'radio') { el.checked = v === el.value; el.addEventListener('change', function () { if (el.checked) store.set(k, el.value); }); }
     else {
       if (v !== null) el.value = v;
-      el.addEventListener('input', function () { store.set(k, el.value); grow(el); });
+      el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', function () { store.set(k, el.value); grow(el); });
       grow(el);
     }
   });

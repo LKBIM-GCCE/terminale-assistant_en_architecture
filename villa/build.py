@@ -1,363 +1,281 @@
 # -*- coding: utf-8 -*-
-"""Générateur du site Projet Villa DUPONT – Terminale TEB-AA.
-Écrit les pages dans villa/. Lancé par ../build.py
+"""Générateur de l'espace Villa DUPONT – Terminale TEB-AA.
+Lancé par ../build.py (ou seul : python3 villa/build.py).
+
+  data.py           pôles, planning, échanges, pièces du PC, programme
+  fiches.py         briques des fiches à remplir (champs, tableaux, choix…)
+  seances_u21.py    séances U21 (lundi)   · seances_u23.py (jeudi) · seances_u22.py (vendredi)
+
+Pages produites : index, dossier, u21, u22, u23 et une page par séance (u21-s1.html…).
 """
-import os, html, shutil
-
+import os, sys, html, re, hashlib
 ROOT = os.path.dirname(os.path.abspath(__file__))
-DIST = os.path.join(ROOT, "dist")
+sys.path.insert(0, ROOT)
+import fiches
+from data import PROJET, POLES, PLANNING, ECHANGES, PIECES_PC, PROGRAMME
+import seances_u21, seances_u22, seances_u23
 
-# ---------------------------------------------------------------- données
-PROJET = {
-    "titre": "Villa DUPONT",
-    "adresse": "71 avenue Maurice Sarraut, 11500 Quillan",
-    "parcelles": "AD 276 et AD 277",
-    "surface": "2 549 m²",
-    "zone": "UB",
-    "plu": "PLUi Communauté de communes des Pyrénées Audoises (19/12/2019)",
-    "rendu": "Vendredi 5 février 2027",
-}
-
-POLES = {
-    "u21": {"code": "U21", "nom": "Urbanisme et réglementation", "role": "Chef de projet : conformité et autorisations",
-            "epreuve": "E21 · Analyse d'un programme de construction · écrit 4 h · coef. 2",
-            "creneau": "Lundi, 3 h", "volume": "15 h",
-            "enseignant": "M. Gauzert",
-            "competences": [
-                ("C2.1", "Analyser un dossier", [
-                    "L'inventaire des pièces écrites et graphiques est complet et exact",
-                    "Les plans, coupes et façades sont lus et interprétés correctement",
-                    "Les contraintes techniques, réglementaires et environnementales sont repérées",
-                    "Les documents administratifs sont renseignés"]),
-                ("C2.2", "Vérifier la cohérence du projet avec les contraintes réglementaires et techniques", [
-                    "La compatibilité entre choix architecturaux et règles (PLU, RE2020) est analysée",
-                    "Les incohérences entre les pièces du dossier sont identifiées",
-                    "Les solutions proposées sont cohérentes"])],
-            "recoit": [("U23", "Jeudi 28/01", "Notice PC04 pour le contrôle"),
-                       ("U22", "Vendredi 29/01", "Pièces graphiques PC01 à PC05 et surfaces de la maquette")],
-            "transmet": [("U22 et U23", "Lundi 11/01", "Fiches de demande de modification de l'esquisse"),
-                         ("U23", "Lundi 18/01", "Règles d'aspect extérieur (note d'études)"),
-                         ("U22 et U23", "Lundi 1/02", "Grilles du contrôle instructeur")],
-            "livrables": ["Fiche de recueil des données du terrain", "Tableau des contraintes et fiches de modification",
-                          "Note d'études (2 pages)", "Tableau des surfaces et de la pleine terre",
-                          "Cerfa 13406 et attestation RE2020 (PC16-1)", "Grille de contrôle du dossier d'un autre élève"],
-            "seances": [
-                ("2027-01-04", "Lun. 4/01", "3 h", "Lancement et recueil des données",
-                 "Quelles démarches et quelles données faut-il pour construire cette maison ?",
-                 ["Découvrir l'agence, ses trois pôles et le dossier client",
-                  "Identifier les acteurs, les phases d'un projet et l'autorisation adaptée (DP, PC, PA)",
-                  "Relever le zonage sur le Géoportail de l'urbanisme, la référence et la contenance sur cadastre.gouv.fr, les risques sur Géorisques"],
-                 "Fiche activité « acte de construire » · Fiche de recueil des données du terrain",
-                 "Activité découverte · Dossier client · Rapport Géorisques · Plan cadastral"),
-                ("2027-01-11", "Lun. 11/01", "3 h", "PLU et conformité de l'esquisse",
-                 "L'esquisse est-elle constructible telle quelle sur ce terrain ?",
-                 ["Relever dans la zone UB les règles d'implantation, hauteur, toiture, façades, clôtures, pleine terre, stationnement, réseaux",
-                  "Tenir compte des deux parcelles",
-                  "Confronter l'esquisse aux règles et lister les non-conformités",
-                  "Rédiger une fiche de demande de modification par non-conformité"],
-                 "Tableau des contraintes · Fiches de modification (transmises à U22 et U23 en fin de séance)",
-                 "M01 Lire un PLU · Règlement PLUi zone UB et lexique · Esquisse ESQ01 à ESQ03"),
-                ("2027-01-18", "Lun. 18/01", "3 h", "Note d'études",
-                 "Le projet répond-il au programme, au site et aux réglementations ?",
-                 ["Comparer le programme du client aux surfaces de l'esquisse, analyser circulations et séparation jour / nuit",
-                  "Situer le projet dans l'architecture locale de la haute vallée de l'Aude",
-                  "Identifier les autres réglementations : RE2020, sismique, acoustique, accessibilité",
-                  "Rédiger la note d'études à destination du chef de projet"],
-                 "Note d'études 2 pages (PDF) · Règles d'aspect transmises à U23",
-                 "Trame de note d'études · Dossier client"),
-                ("2027-01-25", "Lun. 25/01", "3 h", "Surfaces et Cerfa",
-                 "Quelles surfaces le projet génère-t-il et comment les déclarer ?",
-                 ["Calculer la surface de plancher, l'emprise au sol, la surface taxable et la pleine terre",
-                  "Vérifier le seuil de recours obligatoire à l'architecte (150 m² de surface de plancher)",
-                  "Remplir le Cerfa 13406 en cohérence avec les surfaces"],
-                 "Tableau des surfaces et de la pleine terre · Cerfa 13406",
-                 "M02 Surfaces et espaces libres · Tableau des surfaces · M04 Cerfa 13406"),
-                ("2027-02-01", "Lun. 1/02", "3 h", "RE2020 et contrôle instructeur croisé",
-                 "Le dossier est-il complet et cohérent avant son dépôt ?",
-                 ["Renseigner l'attestation RE2020 à partir des données du bureau d'études thermiques",
-                  "Contrôler le dossier d'un autre élève comme le service instructeur",
-                  "Comparer les surfaces calculées à la main et celles de la maquette",
-                  "Rédiger la grille de validation et la demande de pièces complémentaires"],
-                 "Attestation RE2020 (PC16-1) · Grille de validation (transmise à U22 et U23)",
-                 "M05 Attestation RE2020 · Liste de contrôle du dossier PC · M07 Dépôt dématérialisé"),
-            ]},
-    "u22": {"code": "U22", "nom": "Production BIM", "role": "Pôle études et maquette",
-            "epreuve": "E22 · Production de documents graphiques · 6 h sur poste · coef. 3",
-            "creneau": "Vendredi, 4 h (sem. A) ou 3 h (sem. B)", "volume": "18 h",
-            "enseignant": "M. Lormeau",
-            "competences": [
-                ("C2.3", "Proposer une solution à un problème identifié", [
-                    "Les solutions sont argumentées et respectent les contraintes techniques, réglementaires et environnementales",
-                    "La description de la solution est explicite et complète",
-                    "Les effets de la solution sur le projet sont identifiés"]),
-                ("C3.4", "Traduire graphiquement une solution technique et architecturale", [
-                    "Les techniques de représentation sont maîtrisées, du croquis à la maquette",
-                    "La représentation est précise et pertinente",
-                    "Le type de représentation et l'outil sont adaptés au document",
-                    "Les normes de représentation sont respectées"])],
-            "recoit": [("U23", "Jeudi 7/01", "Points de vue et photos du site (PC07, PC08)"),
-                       ("U21", "Lundi 11/01", "Fiches de demande de modification de l'esquisse"),
-                       ("U23", "Jeudi 21/01", "Teintes et matériaux validés"),
-                       ("U21", "Lundi 1/02", "Grilles du contrôle instructeur")],
-            "transmet": [("U21", "Vendredi 29/01", "Pièces graphiques PC01 à PC05 et surfaces pour le contrôle")],
-            "livrables": ["Maquette .rvt et export .ifc", "PC01 plan de situation", "PC02 plan de masse",
-                          "PC03 coupe", "PC05 façades", "PC06 insertion Twinmotion", "Plan du rez-de-chaussée coté",
-                          "Justification de la surface de plancher", "Détail à main levée"],
-            "seances": [
-                ("2027-01-08", "Ven. 8/01", "4 h", "Démarrer la maquette",
-                 "Comment démarrer une maquette fiable à partir de l'esquisse ?",
-                 ["Ouvrir le gabarit fourni et enregistrer la maquette selon la convention de nommage",
-                  "Vérifier le fond de plan lié, les niveaux et le quadrillage",
-                  "Modéliser les murs extérieurs et les cloisons de l'esquisse telle quelle",
-                  "Modéliser le plancher bas et la dalle du garage"],
-                 "Maquette indice A",
-                 "Gabarit TEBAA_Villa · G01 à G04 · Mémos Revit"),
-                ("2027-01-15", "Ven. 15/01", "3 h", "Modifications et menuiseries",
-                 "Comment intégrer une demande de modification sans casser la maquette ?",
-                 ["Appliquer les fiches de modification d'U21 et justifier la solution retenue",
-                  "Placer menuiseries et équipements, renseigner les repères",
-                  "Contrôler la maquette avec la liste de contrôle"],
-                 "Maquette indice B · Fiches de modification visées",
-                 "G06 Menuiseries et équipements · T4 Liste de contrôle · Fiches de modification"),
-                ("2027-01-22", "Ven. 22/01", "4 h", "Toiture, site et plan de masse",
-                 "Comment démontrer sur le plan de masse que l'implantation respecte le PLU ?",
-                 ["Modéliser la toiture 4 pentes à 30 % en tuiles terre cuite, attacher les murs",
-                  "Modéliser le terrain et les limites, implanter la maison (reculs 3 m sur voie, H/2 et 3 m minimum en limites)",
-                  "Vérifier la place de stationnement 2,5 × 5 m",
-                  "Produire le plan de masse PC02 et le plan du RdC coté"],
-                 "Maquette indice C · PC02 · Plan RdC",
-                 "G05 Toiture · G07 Site et plan de masse · M03 Plan de masse"),
-                ("2027-01-29", "Ven. 29/01", "3 h", "Façades, coupes et mises en page",
-                 "Comment représenter les volumes du projet de façon lisible et conforme ?",
-                 ["Annoter les 4 façades : matériaux, teintes, niveaux TN, égout, faîtage",
-                  "Produire la coupe AA' sur le terrain, créer les pièces et la nomenclature de surface",
-                  "Mettre en page PC01, PC02, PC03, PC05 sur A3 et exporter en PDF pour U21"],
-                 "PC01 · PC03 · PC05 · Justification de la surface de plancher",
-                 "R07 Coupes et façades · G09 Pièces et surfaces · G11 Pièces graphiques du PC"),
-                ("2027-02-05", "Ven. 5/02", "4 h", "Insertion, détail et rendu",
-                 "Le dossier graphique est-il prêt à être déposé ?",
-                 ["Corriger les anomalies relevées au contrôle instructeur",
-                  "Réaliser l'insertion paysagère PC06 sous Twinmotion sur la photo du site",
-                  "Dessiner à main levée le détail du seuil de baie sans marche, échelle 1/5",
-                  "Exporter la maquette en .ifc et en .rvt, déposer les livrables"],
-                 "Rendu final : maquette, PC01 à PC06, détail",
-                 "R10 Export 3D et insertion · Grille de validation d'U21"),
-            ]},
-    "u23": {"code": "U23", "nom": "Présentation et communication", "role": "Pôle image",
-            "epreuve": "E23 · Élaboration d'éléments de présentation · pratique et écrit 4 h · coef. 2",
-            "creneau": "Jeudi, 2 h", "volume": "10 h",
-            "enseignant": "M. Gauzert",
-            "competences": [
-                ("C3.5", "Rédiger une notice architecturale", [
-                    "La notice est claire, structurée et argumentée",
-                    "Les choix architecturaux sont justifiés par rapport au programme et au site"]),
-                ("C3.6", "Élaborer des éléments de présentation architecturale", [
-                    "Les documents de présentation sont visuellement efficaces et professionnels",
-                    "Les outils de représentation et de rendu sont adaptés"]),
-                ("C3.7", "Réaliser une maquette d'étude", [
-                    "La maquette est à l'échelle et cohérente avec les documents graphiques",
-                    "Le travail est soigné, solide et adapté à la présentation"])],
-            "recoit": [("U21", "Lundi 11/01", "Fiches de modification de l'esquisse"),
-                       ("U21", "Lundi 18/01", "Règles d'aspect extérieur"),
-                       ("U21", "Lundi 1/02", "Grilles du contrôle instructeur")],
-            "transmet": [("U22", "Jeudi 7/01", "Points de vue et photos du site (PC07, PC08)"),
-                         ("U22", "Jeudi 21/01", "Teintes et matériaux validés"),
-                         ("U21", "Jeudi 28/01", "Notice PC04 pour le contrôle")],
-            "livrables": ["Photos PC07 et PC08 repérées", "Perspective conique en couleur",
-                          "Notice PC04", "Maquette d'étude volumétrique au 1/200"],
-            "seances": [
-                ("2027-01-07", "Jeu. 7/01", "2 h", "Analyse du site",
-                 "Dans quel paysage la maison va-t-elle s'insérer ?",
-                 ["Parcourir le site sur Street View, relever matériaux, teintes et volumes du voisinage",
-                  "Choisir les points de vue des photos PC07 (proche) et PC08 (lointain), les repérer sur le plan de situation",
-                  "Choisir le point de vue de la future insertion PC06"],
-                 "Fiche d'analyse du site · Photos PC07 et PC08 (transmises à U22)",
-                 "Plan cadastral · Street View · M06 PC04, PC06, PC07, PC08"),
-                ("2027-01-14", "Jeu. 14/01", "2 h", "Construire la perspective",
-                 "Comment représenter la villa telle que l'œil la perçoit depuis la rue ?",
-                 ["Identifier ligne d'horizon, point de vue et points de fuite",
-                  "Construire la perspective conique à 2 points de fuite à partir du plan et des façades",
-                  "Intégrer les fiches de modification d'U21"],
-                 "Perspective construite au crayon",
-                 "Fiche méthode perspective · Esquisse ESQ01 à ESQ03 · Fiches de modification"),
-                ("2027-01-21", "Jeu. 21/01", "2 h", "Mise au net et couleur",
-                 "Comment rendre lisibles matériaux et teintes pour le client ?",
-                 ["Mettre au net le trait, ajouter terrain, clôture, végétation",
-                  "Mettre en couleur selon les règles d'aspect : enduits gris clair et anthracite, tuiles terre cuite, menuiseries anthracite",
-                  "Valider la planche de teintes et matériaux (transmise à U22)"],
-                 "Perspective en couleur · Planche teintes et matériaux",
-                 "Note d'études U21 · Dossier client"),
-                ("2027-01-28", "Jeu. 28/01", "2 h", "Notice PC04",
-                 "Comment présenter le parti architectural au service instructeur ?",
-                 ["Décrire l'état initial du terrain et l'insertion du projet",
-                  "Justifier matériaux, teintes, traitement des abords, accès, eaux pluviales"],
-                 "Notice PC04 (transmise à U21 pour le contrôle)",
-                 "Trame notice PC04 · M06 · Note d'études U21 · Rapport Géorisques"),
-                ("2027-02-04", "Jeu. 4/02", "2 h", "Maquette d'étude",
-                 "Quels volumes représenter, et à quelle échelle, pour faire comprendre le projet ?",
-                 ["Découper et assembler les volumes de la villa et le socle du terrain au 1/200",
-                  "Vérifier la cohérence avec les plans, photographier la maquette",
-                  "Corriger la notice PC04 selon la grille du contrôle instructeur"],
-                 "Maquette d'étude au 1/200 et sa photo · Notice PC04 finale",
-                 "Plans de l'esquisse · Carton plume · Grille de validation d'U21"),
-            ]},
-}
-
-PLANNING = [
-    ("S1 · A", "4-8/01", "2027-01-04", "Lancement, acte de construire, recueil des données",
-     "Analyse du site, photos PC07 et PC08",
-     "Gabarit, murs, cloisons, plancher bas (4 h)", ""),
-    ("S2 · B", "11-15/01", "2027-01-11", "PLU zone UB, conformité, fiches de modification",
-     "Construction de la perspective",
-     "Modifications, menuiseries, équipements (3 h)", ""),
-    ("S3 · A", "18-22/01", "2027-01-18", "Note d'études",
-     "Perspective : mise au net et couleur",
-     "Toiture, terrain, plan de masse PC02, plan RdC (4 h)", ""),
-    ("S4 · B", "25-29/01", "2027-01-25", "Surfaces réglementaires, Cerfa 13406",
-     "Notice PC04",
-     "Façades, coupes, surfaces, PC01 à PC05 (3 h)", "Pièces à U21"),
-    ("S5 · A", "1-5/02", "2027-02-01", "RE2020, contrôle instructeur croisé",
-     "Maquette d'étude au 1/200",
-     "Corrections, insertion Twinmotion PC06, détail, export (4 h)", "Rendu final · 5/02"),
-]
-
-ECHANGES = [
-    ("Jeu. 7/01", "U23", "U22", "Points de vue et photos du site pour l'insertion", "Photos PC07 et PC08 repérées"),
-    ("Lun. 11/01", "U21", "U22 et U23", "Non-conformités de l'esquisse : reculs, toiture, stationnement, pleine terre", "Fiche de demande de modification"),
-    ("Lun. 18/01", "U21", "U23", "Règles d'aspect extérieur : façades, teintes, toiture, clôtures", "Note d'études"),
-    ("Jeu. 21/01", "U23", "U22", "Teintes et matériaux validés", "Planche teintes et matériaux"),
-    ("Jeu. 28/01 · Ven. 29/01", "U23 et U22", "U21", "Notice PC04, pièces graphiques PC01 à PC05, surfaces", "PDF nommés"),
-    ("Lun. 1/02", "U21", "U22 et U23", "Anomalies relevées au contrôle instructeur", "Grille de validation du dossier PC"),
-]
-
-PIECES_PC = [
-    ("Cerfa 13406", "Demande de permis de construire pour une maison individuelle", "U21"),
-    ("PC01", "Plan de situation", "U22"),
-    ("PC02", "Plan de masse", "U22"),
-    ("PC03", "Plan en coupe du terrain et de la construction", "U22"),
-    ("PC04", "Notice décrivant le terrain et le projet", "U23"),
-    ("PC05", "Plans des façades et des toitures", "U22"),
-    ("PC06", "Document graphique d'insertion du projet (Twinmotion)", "U22"),
-    ("PC07", "Photographie de l'environnement proche", "U23"),
-    ("PC08", "Photographie de l'environnement lointain", "U23"),
-    ("PC16-1", "Attestation de prise en compte de la RE2020", "U21"),
-]
-
-PROGRAMME = [
-    ("Séjour – salle à manger", "≈ 50 m²", "Grandes baies ouvrant sur le jardin et la terrasse"),
-    ("Cuisine", "≈ 8 m²", "Ouverte sur le séjour, accès direct à la buanderie"),
-    ("Buanderie", "≈ 4 m²", "Proche du garage"),
-    ("Suite parentale", "≈ 25 m²", "Chambre, salle de bains, dressing, à l'écart des enfants"),
-    ("Chambres enfants (×3)", "13 à 16 m² chacune", "Regroupées dans une même aile"),
-    ("Salle d'eau", "≈ 9 m²", "Partagée par les chambres des enfants"),
-    ("WC séparé", "≈ 2 m²", ""),
-    ("Garage", "≈ 16 m²", "1 véhicule, accès direct à la maison"),
-    ("Terrasse", "—", "Côté séjour, dans le prolongement des baies"),
-    ("Piscine (option)", "≈ 8 × 4 m", "Extension pour les élèves en avance"),
-]
-
-DOCUMENTS = [
-    ("Dossier client Villa DUPONT", "DOCX", "Toutes les séances"),
-    ("Esquisse : plan RdC, façades, coupe AA (ESQ01 à ESQ03)", "PDF et DWG", "U21, U22, U23"),
-    ("Plan cadastral et fond cadastral AD 276 – AD 277", "PDF et DWG", "U21, U22"),
-    ("Informations littérales des parcelles", "PDF", "U21 (Cerfa)"),
-    ("Règlement du PLUi, zone UB et lexique", "PDF", "U21, U22, U23"),
-    ("Rapport Géorisques", "PDF", "U21, U23 (PC04)"),
-    ("Données du bureau d'études thermiques", "Dossier client § 5", "U21 (PC16-1)"),
-    ("Gabarit Revit TEBAA_Villa", "RTE", "U22"),
-]
-
-NAV = [("index.html", "Accueil"), ("dossier.html", "Dossier client"),
-       ("u21.html", "U21"), ("u22.html", "U22"), ("u23.html", "U23")]
-
-# ---------------------------------------------------------------- helpers
 e = html.escape
+MODS = {"u21": seances_u21, "u22": seances_u22, "u23": seances_u23}
+COULEUR = {"u21": "#2d5f8f", "u22": "#2f7a55", "u23": "#a96a14"}
+ORDRE_SEMAINE = ["u21", "u23", "u22"]
 
-def head(title):
-    return (f'<title>{e(title)}</title>\n'
-            '<meta name="claude:viewport-fit-sides" content="cover">\n'
-            '<meta name="description" content="Projet fil rouge Terminale Bac Pro TEB-AA : villa DUPONT, Quillan.">\n'
-            '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-            '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">\n'
-            '<link rel="stylesheet" href="../assets/style.css">\n')
 
-def header(active):
-    links = "".join(
-        f'<a href="{h}" class="nav-link{" is-active" if h == active else ""}{" pole-" + h[:3] if h.startswith("u2") else ""}"'
-        f'{" aria-current=\"page\"" if h == active else ""}>{e(t)}</a>'
-        for h, t in NAV)
-    return f'''<header class="site-header">
-  <div class="wrap header-inner">
-    <a href="index.html" class="brand">
-      <span class="brand-mark" aria-hidden="true">PC</span>
-      <span class="brand-text"><strong>Projet Villa</strong><span>Terminale TEB-AA</span></span>
-    </a>
-    <nav class="nav" aria-label="Navigation principale"><a href="../index.html" class="nav-link">← Classe</a>{links}</nav>
-  </div>
-</header>'''
+def md(t):
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", e(t))
 
-def cartouche():
+
+def asset_v():
+    h = hashlib.md5()
+    for f in ("style.css", "site.js", "fiche-pdf.js"):
+        p = os.path.join(ROOT, "..", "assets", f)
+        if os.path.exists(p):
+            h.update(open(p, "rb").read())
+    return h.hexdigest()[:8]
+
+
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">\n')
+
+
+def seances(u):
+    """Séances d'un pôle, chacune générée avec son préfixe de saisie."""
+    out = []
+    for fn in MODS[u].SEANCES:
+        pid = f"v-{u}s{fn.__name__[1:]}"
+        fiches.page_id(pid)
+        s = fn(); s["u"] = u; s["pid"] = pid; s["fichier"] = f"{u}-s{s['n']}.html"
+        out.append(s)
+    return out
+
+
+ALL = {u: seances(u) for u in ("u21", "u22", "u23")}
+
+
+def nav(active):
+    items = [("../index.html", "← Classe"), ("index.html", "Projet"), ("dossier.html", "Dossier client"),
+             ("u21.html", "U21"), ("u23.html", "U23"), ("u22.html", "U22")]
+    out = ""
+    for h, t in items:
+        on = h == active or (active.startswith(h[:3]) and h.startswith("u2"))
+        cls = "nav-link" + (" is-active" if on else "") + (f" pole-{h[:3]}" if h.startswith("u2") else "")
+        out += f'<a href="{h}" class="{cls}"{" aria-current=\"page\"" if on else ""}>{e(t)}</a>'
+    return out
+
+
+def cartouche(unite="U21 · U22 · U23"):
     return f'''<footer class="site-footer">
   <div class="wrap">
     <table class="cartouche" aria-label="Cartouche du projet">
-      <tr><th>Projet</th><td>Construction d'une maison individuelle – {e(PROJET["titre"])}</td><th>Indice</th><td class="mono">A</td></tr>
-      <tr><th>Adresse</th><td>{e(PROJET["adresse"])} · parcelles {e(PROJET["parcelles"])}</td><th>Date</th><td class="mono">06/12/2026</td></tr>
-      <tr><th>Classe</th><td>Terminale Bac Pro Technicien d'études du bâtiment, option assistant en architecture</td><th>Rendu</th><td class="mono">05/02/2027</td></tr>
+      <tr><th>Projet</th><td>Construction d'une maison individuelle – Villa DUPONT</td><th>Unités</th><td class="mono">{e(unite)}</td></tr>
+      <tr><th>Adresse</th><td>{e(PROJET["adresse"])} · parcelles {e(PROJET["parcelles"])}</td><th>Période</th><td class="mono">04/01 – 05/02/2027</td></tr>
+      <tr><th>Classe</th><td>Terminale Bac Pro Technicien d'études du bâtiment · option B Assistant en architecture</td><th>Rendu</th><td class="mono">05/02/2027</td></tr>
     </table>
   </div>
 </footer>'''
 
-def page(fname, title, body, active, skeleton=True):
-    inner = head(title) + "\n" + header(active) + "\n<main>\n" + body + "\n</main>\n" + cartouche() + SCRIPT
-    if skeleton:
-        return ('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
-                '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-                + head(title) + '</head>\n<body>\n' + header(active) + "\n<main>\n" + body +
-                "\n</main>\n" + cartouche() + SCRIPT + "\n</body>\n</html>\n")
-    return inner
 
-SCRIPT = '''
-<script>
-(function(){
-  // Met en évidence la semaine et les séances en cours
-  var today = new Date(); today.setHours(0,0,0,0);
-  document.querySelectorAll('[data-week]').forEach(function(row){
-    var start = new Date(row.getAttribute('data-week') + 'T00:00:00');
-    var end = new Date(start); end.setDate(end.getDate() + 6);
-    if (today >= start && today <= end) row.classList.add('is-now');
-  });
-  var next = null;
-  document.querySelectorAll('[data-date]').forEach(function(card){
-    var d = new Date(card.getAttribute('data-date') + 'T00:00:00');
-    if (d < today) card.classList.add('is-past');
-    else if (!next) { next = card; card.classList.add('is-next'); }
-  });
-})();
-</script>'''
+def doc(title, body, active, attrs="", pdf=False, unite="U21 · U22 · U23"):
+    v = asset_v()
+    js = f'<script src="../assets/fiche-pdf.js?v={v}"></script>\n' if pdf else ""
+    return f'''<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+{FONTS}<link rel="stylesheet" href="../assets/style.css?v={v}">
+</head>
+<body{attrs}>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="../index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">AA</span>
+      <span class="brand-text"><strong>Projet Villa</strong><span>Terminale TEB-AA</span></span>
+    </a>
+    <nav class="nav" aria-label="Navigation du projet">{nav(active)}</nav>
+  </div>
+</header>
+<main>
+{body}
+</main>
+{cartouche(unite)}
+<script src="../assets/site.js?v={v}"></script>
+{js}</body>
+</html>
+'''
 
-def ul(items, cls=""):
-    return f'<ul class="{cls}">' + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul>"
 
-def table(headers, rows, cls="", numeric=None):
-    th = "".join(f"<th scope=\"col\">{e(h)}</th>" for h in headers)
-    body = ""
-    for r in rows:
-        body += "<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
-    return f'<div class="table-scroll"><table class="data {cls}"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
-
-def pole_tag(code):
+def tag(code):
     c = code.lower()[:3]
     return f'<span class="tag tag-{c}">{e(code)}</span>' if c in POLES else e(code)
 
-def tags(text):
-    return " ".join(pole_tag(t.strip()) if t.strip() in ("U21", "U22", "U23") else e(t) for t in text.replace(" et ", ",").split(",")) if any(u in text for u in ("U21","U22","U23")) else e(text)
 
-# ---------------------------------------------------------------- pages
+def tags(text):
+    parts = re.split(r"\s*(?:,| et )\s*", text)
+    return " ".join(tag(p) if p in ("U21", "U22", "U23") else e(p) for p in parts)
+
+
+def lien(href, label):
+    if href == "#":
+        return f'<span class="res-link is-missing" title="À récupérer dans le dossier partagé de la classe">{e(label)}</span>'
+    ext = href.startswith("http")
+    ico = "pdf" if href.endswith(".pdf") else ("dwg" if href.endswith(".dwg") else ("web" if ext or href.endswith(".html") else "doc"))
+    tgt = ' target="_blank" rel="noopener"' if ext or href.endswith(".pdf") else ""
+    dl = " download" if href.endswith(".dwg") else ""
+    return f'<a class="res-link res-{ico}" href="{e(href)}"{tgt}{dl}>{e(label)}</a>'
+
+
+# ------------------------------------------------------------------ page séance
+def page_seance(s):
+    u, p = s["u"], POLES[s["u"]]
+    liste_s = ALL[u]
+    parties = ""
+    for duree, titre, contenu in s["parties"]:
+        parties += f'''<li class="partie">
+  <div class="partie-head"><span class="partie-duree mono">{e(duree)}</span><h3>{e(titre)}</h3></div>
+  <div class="partie-body">{contenu}</div>
+</li>'''
+    acq = ""
+    for kind, titre in (("S", "Savoirs"), ("F", "Savoir-faire")):
+        lis = "".join(f'<li><label><input type="checkbox" data-store="{s["pid"]}-acq-{i}"> <span>{md(t)}</span></label></li>'
+                      for i, (k, t) in enumerate(s["acquis"]) if k == kind)
+        acq += f'<div><p class="label">{titre}</p><ul class="todo">{lis}</ul></div>'
+    tiles = "".join(f'''<div class="tile" data-tile><p class="tile-titre">{e(t)}</p><p class="tile-gros">{e(g)}</p><p class="tile-texte">{e(x)}</p></div>'''
+                    for t, g, x in s["synthese"])
+    donne = "".join(f"<li>{lien(h, l)}</li>" for h, l in s["donne"])
+    check = "".join(f'<li><label><input type="checkbox" data-store="{s["pid"]}-chk-{i}"> <span>{e(c)}</span></label></li>' for i, c in enumerate(s["check"]))
+    i = s["n"] - 1
+    prev = f'<a class="btn btn-ghost" href="{liste_s[i-1]["fichier"]}">← Séance {i}</a>' if i > 0 else f'<a class="btn btn-ghost" href="{u}.html">← {p["code"]}</a>'
+    nxt = f'<a class="btn" href="{liste_s[i+1]["fichier"]}">Séance {i+2} →</a>' if i + 1 < len(liste_s) else f'<a class="btn" href="{u}.html">{p["code"]} : bilan →</a>'
+    attrs = (f' class="villa-seance pole-{u}" data-projet="Villa DUPONT" data-unite="{p["code"]}" data-seance="Séance {s["n"]}" '
+             f'data-titre="{e(s["titre"])}" data-couleur="{COULEUR[u]}" data-enseignant="{e(p["enseignant"])}"')
+    body = f'''
+<section class="hero-band seance-hero hero-{u}" data-date="{s["date"]}">
+  <div class="wrap hero-split">
+    <div class="hero-text">
+      <p class="eyebrow"><span class="tag tag-{u}">{p["code"]}</span> {e(p["nom"])} · {e(s["jour"])} · {e(s["duree"])} · {e(p["enseignant"])}</p>
+      <h1><span class="big-num mono">S{s["n"]}</span>{e(s["titre"])}</h1>
+      <p class="problematique">« {e(s["prob"])} »</p>
+      <p class="lead">{e(s["situation"])}</p>
+    </div>
+    <figure class="planche">
+      <img src="../assets/img/{s["img"]}" alt="Illustration : {e(s["titre"])}">
+      <figcaption><span class="mono">{p["code"]}-S{s["n"]}</span><span>{e(s["titre"])}</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="wrap" aria-label="Identification"><div class="eleve-bar">
+  <p class="label">Mon identité (reprise sur mes PDF)</p>
+  <div class="eleve-fields">
+    <label>Nom <input type="text" data-store="eleve-nom" autocomplete="family-name"></label>
+    <label>Prénom <input type="text" data-store="eleve-prenom" autocomplete="given-name"></label>
+  </div>
+  <p class="small">Vos saisies restent enregistrées sur ce poste. En fin de séance : <b>Télécharger mon travail (PDF)</b>.</p>
+</div></section>
+<section class="wrap section seance-layout">
+  <div class="seance-main">
+    <section class="acquis"><h2>À la fin de la séance, je sais…</h2>
+      <p class="acquis-aide">C'est ce qui sera vérifié. Cochez chaque ligne quand vous en êtes capable.</p>
+      <div class="acquis-cols">{acq}</div></section>
+    <h2>Déroulé</h2>
+    <ol class="parties">{parties}</ol>
+    <section class="synthese">
+      <div class="synthese-head"><h2>Fiche synthèse</h2><button type="button" class="btn btn-ghost" data-pdf-action="synthese">Télécharger la fiche synthèse (PDF)</button></div>
+      <div class="tiles">{tiles}</div>
+    </section>
+  </div>
+  <aside class="seance-aside">
+    <div class="box box-pdf">
+      <button type="button" class="btn btn-big" data-pdf-action="travail">Télécharger mon travail (PDF)</button>
+      <p class="small">Un PDF propre de toutes les fiches de la séance, à votre nom.</p>
+    </div>
+    <div class="box"><p class="label">On vous donne</p><ul class="res-list">{donne}</ul></div>
+    <div class="box"><p class="label">Livrables</p>{fiches.ul([e(l) for l in s["livrables"]])}</div>
+    <div class="box"><p class="label">Avant de partir</p><ul class="todo">{check}</ul></div>
+    <div class="box actions-col">
+      <button type="button" class="btn btn-ghost" data-action="reset" data-prefix="{s["pid"]}-">Effacer mes saisies de la séance</button>
+    </div>
+  </aside>
+</section>
+<section class="wrap section pager">{prev}{nxt}</section>'''
+    return doc(f"{p['code']} S{s['n']} – {s['titre']} · Villa", body, s["fichier"], attrs, pdf=True, unite=p["code"])
+
+
+# ------------------------------------------------------------------ page pôle
+def page_pole(u):
+    p = POLES[u]
+    comps = "".join(f'<div class="comp"><p class="comp-code mono">{c}</p><h3>{e(n)}</h3>{fiches.ul([e(i) for i in inds], "checks")}</div>'
+                    for c, n, inds in p["competences"])
+    cards = ""
+    for s in ALL[u]:
+        cards += f'''<a class="tl-item seance-card pole-{u}" href="{s["fichier"]}" data-date="{s["date"]}">
+  <span class="tl-num mono">S{s["n"]}</span>
+  <span class="tl-date mono">{e(s["jour"])} · {e(s["duree"])}</span>
+  <span class="tl-title">{e(s["titre"])}</span>
+  <span class="small">{e(s["prob"])}</span>
+</a>'''
+    rec = fiches.tableau(["De", "Quand", "Contenu"], [(tags(a), f'<span class="mono">{e(b)}</span>', e(c)) for a, b, c in p["recoit"]])
+    tra = fiches.tableau(["Vers", "Quand", "Contenu"], [(tags(a), f'<span class="mono">{e(b)}</span>', e(c)) for a, b, c in p["transmet"]])
+    body = f'''
+<section class="hero wrap hero-{u}">
+  <p class="eyebrow">{e(p["epreuve"])}</p>
+  <h1><span class="code-big">{p["code"]}</span> {e(p["nom"])}</h1>
+  <p class="lead">{e(p["role"])}.</p>
+  <dl class="facts">
+    <div><dt>Créneau</dt><dd>{e(p["creneau"])}</dd></div>
+    <div><dt>Volume</dt><dd>{e(p["volume"])}</dd></div>
+    <div><dt>Séances</dt><dd>{len(ALL[u])}</dd></div>
+    <div><dt>Enseignant</dt><dd>{e(p["enseignant"])}</dd></div>
+  </dl>
+</section>
+<section class="wrap section">
+  <h2>Les séances</h2>
+  <p class="section-lead">La prochaine séance est signalée. Chaque séance contient ses fiches à remplir et sa fiche synthèse.</p>
+  <div class="timeline">{cards}</div>
+</section>
+<section class="wrap section">
+  <h2>Compétences évaluées</h2>
+  <div class="comps">{comps}</div>
+</section>
+<section class="wrap section two-col">
+  <div><h2>Je reçois</h2>{rec}</div>
+  <div><h2>Je transmets</h2>{tra}</div>
+</section>
+<section class="wrap section">
+  <h2>Livrables évalués</h2>
+  {fiches.ul([e(l) for l in p["livrables"]], "deliverables")}
+</section>'''
+    return doc(f"{p['code']} – {p['nom']} · Villa", body, f"{u}.html", f' class="pole-{u}"', unite=p["code"])
+
+
+# ------------------------------------------------------------------ accueil projet
+RESSOURCES = [
+    ("Données du projet", [("VILLA_Esquisse_ESQ01-03.pdf", "Esquisse : plan de masse, plan RdC, façades, coupe"), ("VILLA_Esquisse_RDC.dwg", "Fond de plan de l'esquisse (DWG)"),
+                           ("Plan_cadastral_AD276-AD277.pdf", "Plan cadastral"), ("VILLA_Cadastre_AD276-AD277.dwg", "Fond cadastral (DWG)"),
+                           ("Informations_parcelles_AD276-AD277.pdf", "Informations des parcelles"), ("PLUi_CCPA_Reglement.pdf", "Règlement du PLUi"),
+                           ("Rapport_Georisques_AD276.pdf", "Rapport Géorisques")]),
+    ("Fiches méthode", [("M01_Fiche_methode_Lire_un_PLU.pdf", "M01 · Lire un PLU"), ("M02_Fiche_methode_Surfaces_Espaces_libres.pdf", "M02 · Surfaces et espaces libres"),
+                        ("M03_Fiche_methode_Plan_de_masse_PC02.pdf", "M03 · Plan de masse PC02"), ("M04_Fiche_methode_Cerfa_13406.pdf", "M04 · Cerfa 13406"),
+                        ("M05_Fiche_methode_Attestation_RE2020.pdf", "M05 · Attestation RE2020"), ("M06_Fiche_methode_PC04_PC06_PC07_PC08.pdf", "M06 · PC04, PC06, PC07, PC08"),
+                        ("M07_Fiche_methode_Depot_GNAU.pdf", "M07 · Dépôt en ligne"), ("R07_Fiche_methode_Coupes_Facades_Annotations.pdf", "R07 · Coupes et façades"),
+                        ("R09_Fiche_methode_Pieces_Plan_de_surface.pdf", "R09 · Pièces et plan de surface"), ("R10_Fiche_methode_Export_3D_Insertion.pdf", "R10 · Vue 3D et insertion")]),
+    ("Guides Revit pas à pas", [("G01_Demarrer_le_projet.pdf", "G01 · Démarrer le projet"), ("G02_Fond_de_plan_Niveaux_Quadrillage.pdf", "G02 · Fond de plan, niveaux"),
+                                ("G03_Murs_et_cloisons.pdf", "G03 · Murs et cloisons"), ("G04_Plancher_bas.pdf", "G04 · Plancher bas"),
+                                ("G05_Toiture_4_pentes_Plafonds.pdf", "G05 · Toiture et plafonds"), ("G06_Menuiseries_Equipements.pdf", "G06 · Menuiseries"),
+                                ("G07_Site_Implantation_Plan_de_masse.pdf", "G07 · Site et plan de masse"), ("G08_Vues_Cotation_Feuilles_PDF.pdf", "G08 · Vues et cotation"),
+                                ("G09_Pieces_Surfaces_SP.pdf", "G09 · Pièces et surface"), ("G10_EXTENSION_Piscine.pdf", "G10 · Piscine (facultatif)"),
+                                ("G11_Dossier_PC_pieces_graphiques.pdf", "G11 · Pièces graphiques du PC"), ("G12_Controle_dossier_PC_instructeur.pdf", "G12 · Contrôle instructeur"),
+                                ("M08_Fiche_memoire_Styles_de_cote_Revit.pdf", "M08 · Styles de cote"), ("M09_Fiche_memoire_Feuilles_mise_en_page_Revit.pdf", "M09 · Feuilles"),
+                                ("T4_Liste_controle_maquette_AVP.pdf", "Liste de contrôle de la maquette")]),
+]
+
+
 def page_index():
     poles = ""
-    for k, p in POLES.items():
-        poles += f'''<a class="pole-card pole-{k}" href="{k}.html">
+    for u in ORDRE_SEMAINE:
+        p = POLES[u]
+        poles += f'''<a class="pole-card pole-{u}" href="{u}.html">
   <span class="pole-code">{p["code"]}</span>
   <span class="pole-name">{e(p["nom"])}</span>
   <span class="pole-role">{e(p["role"])}</span>
@@ -370,106 +288,158 @@ def page_index():
   <span class="pole-go">Voir les séances</span>
 </a>'''
     rows = ""
-    for s, d, start, a, b, c, syn in PLANNING:
-        syn_html = f'<span class="milestone{" is-final" if "Rendu" in syn else ""}">{e(syn)}</span>' if syn else ""
-        rows += (f'<tr data-week="{start}"><th scope="row"><span class="mono">{s}</span><small>{d}</small></th>'
-                 f'<td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td><td>{syn_html}</td></tr>')
+    for w, (sem, d, start, a, b, c, jal) in enumerate(PLANNING):
+        cells = ""
+        for u in ORDRE_SEMAINE:
+            s = ALL[u][w]
+            cells += f'<td><a class="plan-link pole-{u}" href="{s["fichier"]}"><span class="mono small">{e(s["jour"])}</span> {e(s["titre"])}</a></td>'
+        j = f'<span class="milestone{" is-final" if "Rendu" in jal else ""}">{e(jal)}</span>' if jal else ""
+        rows += f'<tr data-week="{start}"><th scope="row"><span class="mono">{e(sem)}</span><small>{e(d)}</small></th>{cells}<td>{j}</td></tr>'
     plan = f'''<div class="table-scroll"><table class="data planning">
 <thead><tr><th scope="col">Semaine</th><th scope="col" class="h-u21">Lundi · U21</th><th scope="col" class="h-u23">Jeudi · U23</th><th scope="col" class="h-u22">Vendredi · U22</th><th scope="col">Jalon</th></tr></thead>
 <tbody>{rows}</tbody></table></div>'''
-    ech = table(["Échéance", "De", "Vers", "Contenu", "Support"],
-                [(f'<span class="mono">{e(a)}</span>', tags(b), tags(c), e(d), e(f)) for a, b, c, d, f in ECHANGES])
-    pc = table(["Pièce", "Intitulé", "Pôle"], [(f'<span class="mono">{e(a)}</span>', e(b), pole_tag(c)) for a, b, c in PIECES_PC])
+    ech = fiches.tableau(["Échéance", "De", "Vers", "Contenu", "Support"],
+                         [(f'<span class="mono">{e(a)}</span>', tags(b), tags(c), e(d), e(f)) for a, b, c, d, f in ECHANGES])
+    pc = fiches.tableau(["Pièce", "Intitulé", "Pôle"], [(f'<span class="mono">{e(a)}</span>', e(b), tag(c)) for a, b, c in PIECES_PC])
+    res = ""
+    for titre, items in RESSOURCES:
+        res += f'<div class="note"><h3>{e(titre)}</h3><ul class="res-list">' + "".join(f"<li>{lien('ressources/' + f, l)}</li>" for f, l in items) + "</ul></div>"
     body = f'''
-<section class="hero wrap">
-  <p class="eyebrow">Projet d'introduction · Terminale · 5 semaines · 4/01 → 5/02/2027</p>
-  <h1>Villa DUPONT, Quillan</h1>
-  <p class="lead">Vous êtes technicien(ne) d'études dans une agence de maîtrise d'œuvre. M. et Mme DUPONT veulent faire construire leur maison de plain-pied avec garage. L'agence doit déposer le permis de construire : trois pôles y travaillent en même temps.</p>
-  <dl class="facts">
-    <div><dt>Terrain</dt><dd>{e(PROJET["parcelles"])} · {e(PROJET["surface"])}</dd></div>
-    <div><dt>Zonage</dt><dd>Zone {e(PROJET["zone"])} du PLUi</dd></div>
-    <div><dt>Objectif</dt><dd>Dossier de permis de construire complet</dd></div>
-    <div><dt>Rendu</dt><dd>{e(PROJET["rendu"])}</dd></div>
-  </dl>
+<section class="hero-band">
+  <div class="wrap hero-split">
+    <div class="hero-text">
+      <p class="eyebrow">Projet 2 · Terminale TEB-AA · 5 semaines · 4/01 → 5/02/2027</p>
+      <h1>Villa DUPONT, Quillan</h1>
+      <p class="lead">Vous êtes assistant(e) dans une agence de maîtrise d'œuvre. M. et Mme DUPONT veulent faire construire leur maison de plain-pied avec garage. L'agence prépare le permis de construire : trois pôles y travaillent en même temps et s'échangent leurs résultats.</p>
+      <p class="problematique">« Comment constituer un dossier de permis de construire complet, cohérent et conforme au PLU ? »</p>
+    </div>
+    <figure class="planche">
+      <img src="../assets/img/villa-facade-est.jpg" alt="Esquisse de la façade Est de la villa">
+      <figcaption><span class="mono">ESQ02</span><span>Esquisse · façade Est</span></figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <dl class="titleblock">
+      <div><dt>Terrain</dt><dd>{e(PROJET["parcelles"])} · {e(PROJET["surface"])}</dd></div>
+      <div><dt>Zonage</dt><dd>Zone {e(PROJET["zone"])} du PLUi</dd></div>
+      <div><dt>Objectif</dt><dd>Dossier de permis de construire complet</dd></div>
+      <div><dt>Rendu</dt><dd>{e(PROJET["rendu"])}</dd></div>
+    </dl>
+  </div>
 </section>
-
 <section class="wrap section">
-  <h2>Les trois pôles de l'agence</h2>
-  <p class="section-lead">Chaque pôle correspond à une unité du diplôme. Les trois avancent en parallèle et s'échangent des informations à dates fixes.</p>
+  <div class="section-head"><span class="section-num mono">01</span><h2>Les trois pôles de l'agence</h2></div>
+  <p class="section-lead">Dans l'ordre de la semaine : U21 le lundi, U23 le jeudi, U22 le vendredi. Chaque pôle utilise ce que le précédent lui a transmis.</p>
   <div class="poles">{poles}</div>
 </section>
-
 <section class="wrap section">
-  <h2>Planning</h2>
-  <p class="section-lead">La semaine en cours est surlignée. Semaines A : vendredi 4 h ; semaines B : vendredi 3 h.</p>
+  <div class="section-head"><span class="section-num mono">02</span><h2>Planning</h2></div>
+  <p class="section-lead">Cliquez sur une séance pour l'ouvrir. La semaine en cours est surlignée. Semaines A : vendredi 4 h ; semaines B : vendredi 3 h.</p>
   {plan}
 </section>
-
 <section class="wrap section two-col">
   <div>
-    <h2>Échanges entre pôles</h2>
-    <p class="section-lead">Une transmission en retard bloque le pôle suivant : respectez ces dates.</p>
+    <div class="section-head"><span class="section-num mono">03</span><h2>Échanges entre pôles</h2></div>
+    <p class="section-lead">Une transmission en retard bloque le pôle suivant. Les fichiers se déposent dans le dossier partagé de la classe.</p>
     {ech}
   </div>
   <div>
-    <h2>Pièces du permis de construire</h2>
-    <p class="section-lead">Le rendu final rassemble ces pièces, dans l'ordre du bordereau du Cerfa.</p>
+    <div class="section-head"><span class="section-num mono">04</span><h2>Pièces du permis</h2></div>
+    <p class="section-lead">Le rendu du 5 février rassemble ces pièces, dans l'ordre du bordereau du Cerfa.</p>
     {pc}
   </div>
 </section>
-'''
-    return body
-
-def page_dossier():
-    prog = table(["Local", "Surface souhaitée", "Exigences du client"],
-                 [(e(a), f'<span class="mono">{e(b)}</span>', e(c)) for a, b, c in PROGRAMME])
-    docs = table(["Document", "Format", "Utilisé par"], [(e(a), e(b), tags(c)) for a, b, c in DOCUMENTS])
-    body = f'''
-<section class="hero wrap">
-  <p class="eyebrow">Données d'entrée · commun aux trois pôles</p>
-  <h1>Dossier client</h1>
-  <p class="lead">M. et Mme DUPONT, couple avec trois enfants, souhaitent une maison de plain-pied, lumineuse, ouverte sur le jardin et sans aucune marche entre les pièces. Les analyses ne sont pas données : c'est à vous de les réaliser.</p>
+<section class="wrap section">
+  <div class="section-head"><span class="section-num mono">05</span><h2>Ressources à télécharger</h2></div>
+  <p class="section-lead">Les mêmes ressources sont proposées dans chaque séance, au moment où elles servent.</p>
+  <div class="res-grid">{res}</div>
 </section>
+<section class="wrap section">
+  <div class="section-head"><span class="section-num mono">06</span><h2>Comment travailler avec les fiches</h2></div>
+  <div class="how">
+    <div><p class="how-num mono">1</p><p>Saisissez votre <b>nom et prénom</b> en haut de la séance : ils apparaissent sur vos PDF.</p></div>
+    <div><p class="how-num mono">2</p><p>Remplissez les fiches <b>directement dans la page</b>. Tout reste enregistré sur le poste, même si vous fermez la page.</p></div>
+    <div><p class="how-num mono">3</p><p>En fin de séance, cliquez sur <b>Télécharger mon travail (PDF)</b> : un document propre, à votre nom.</p></div>
+    <div><p class="how-num mono">4</p><p>Déposez le PDF dans <span class="mono">03_Livrables</span> et, s'il est attendu par un autre pôle, dans le dossier partagé.</p></div>
+  </div>
+</section>'''
+    return doc("Villa DUPONT – Projet Terminale TEB-AA", body, "index.html")
 
+
+# ------------------------------------------------------------------ dossier client
+def page_dossier():
+    prog = fiches.tableau(["Local", "Surface souhaitée", "Exigences du client"], [(e(a), f'<span class="mono">{e(b)}</span>', e(c)) for a, b, c in PROGRAMME])
+    desc = fiches.tableau(["Ouvrage", "Description"], [
+        ["Fondations", "Semelles filantes en béton armé, à confirmer par l'étude géotechnique"],
+        ["Plancher bas", "Dallage BA 12 cm sur terre-plein, isolant PU 8 cm sous chape, chape 5 cm, carrelage collé (pièces de vie et pièces humides), parquet flottant (chambres)"],
+        ["Garage", "Dallage BA 12 cm, finition quartz, non chauffé"],
+        ["Murs extérieurs", "Enduit sur isolant 15 cm (ITE) / brique 20 cm / doublage isolant sur ossature 48 mm + plaque de plâtre"],
+        ["Murs du garage", "Enduit sur isolant 15 cm / brique 20 cm apparente côté garage"],
+        ["Mur garage / logement", "Brique 20 cm / doublage isolant 48 mm + plaque de plâtre côté logement"],
+        ["Cloisons", "Plaques de plâtre sur ossature 48 mm (72 mm), BA13 et laine minérale ; hydrofuges dans les pièces humides"],
+        ["Charpente, couverture", "Fermettes bois, toiture 4 pentes à 30 %, tuiles de teinte terre cuite, débord de 50 cm"],
+        ["Isolation de la toiture", "Combles perdus : isolant soufflé 30 cm sur plafond en plaque de plâtre"],
+        ["Eaux pluviales", "Gouttières et descentes fermées, raccordées à un dispositif de gestion à la parcelle"],
+        ["Menuiseries extérieures", "Aluminium, double vitrage, volets roulants à coffres intégrés, porte de garage sectionnelle"],
+        ["Chauffage, ECS", "Pompe à chaleur air/eau, plancher chauffant basse température, ballon thermodynamique"],
+        ["Ventilation", "VMC simple flux hygroréglable type B"],
+        ["Abords", "Allée d'accès, terrasse, espaces verts engazonnés et plantés, clôture grillagée doublée d'une haie, portail coulissant"]])
+    bet = fiches.tableau(["Donnée", "Valeur"], [["Zone climatique", "H3"], ["Altitude", "&lt; 400 m"], ["Surface de référence (Sréf)", "à reporter depuis votre calcul"],
+                                                ["Bbio du projet", "58 points"], ["Bbio max", "63 points"], ["Cep,nr du projet", "48 kWhep/m².an"],
+                                                ["Degrés-heures d'inconfort (DH)", "420 °C.h"], ["DH max", "1 250 °C.h"]])
+    hyp = fiches.tableau(["Hypothèse", "Valeur retenue"], [["Topographie", "Terrain considéré comme plat"], ["Terrain naturel (TN)", "-0,04 m par rapport au sol fini du RdC (±0,00)"],
+                                                          ["Accès", "Par l'avenue Maurice Sarraut (à repérer sur le plan cadastral)"],
+                                                          ["Réseaux", "Eau potable, assainissement collectif, électricité, télécom en limite de terrain"],
+                                                          ["Eaux pluviales", "Pas de réseau public : gestion à la parcelle"],
+                                                          ["Sol", "Étude géotechnique à faire réaliser par le maître d'ouvrage"],
+                                                          ["Pollution des sols", "Terrain non concerné par un secteur d'information sur les sols"]])
+    body = f'''
+<section class="hero-band">
+  <div class="wrap hero-split">
+    <div class="hero-text">
+      <p class="eyebrow">Données d'entrée · commun aux trois pôles</p>
+      <h1>Dossier client</h1>
+      <p class="lead">M. et Mme DUPONT, couple avec trois enfants, ont acquis un terrain de deux parcelles contiguës à Quillan. Ils souhaitent une maison de plain-pied, lumineuse, ouverte sur le jardin, adaptée à leur vie future : aucune marche entre les pièces.</p>
+      <p class="problematique">Les analyses (règles du PLU, risques, surfaces, conformité) ne sont pas données : c'est à vous de les réaliser.</p>
+    </div>
+    <figure class="planche">
+      <img src="../assets/img/villa-plan-rdc.jpg" alt="Esquisse du plan du rez-de-chaussée">
+      <figcaption><span class="mono">ESQ01</span><span>Esquisse · plan du RdC</span></figcaption>
+    </figure>
+  </div>
+</section>
 <section class="wrap section two-col">
   <div>
     <h2>Le terrain</h2>
     <dl class="kv kv-block">
       <div><dt>Adresse</dt><dd>{e(PROJET["adresse"])}</dd></div>
       <div><dt>Cadastre</dt><dd>Section AD, parcelles 276 (1 271 m²) et 277 (1 278 m²)</dd></div>
+      <div><dt>Propriétaire</dt><dd>M. et Mme DUPONT (les deux parcelles)</dd></div>
       <div><dt>Urbanisme</dt><dd>{e(PROJET["plu"])}, zone UB</dd></div>
-      <div><dt>Topographie</dt><dd>Terrain considéré comme plat, TN à −0,20 m du sol fini du RdC</dd></div>
-      <div><dt>Réseaux</dt><dd>Eau, assainissement collectif, électricité, télécom en limite de terrain</dd></div>
-      <div><dt>Eaux pluviales</dt><dd>Pas de réseau public : gestion à la parcelle</dd></div>
+      <div><dt>Occupation</dt><dd>Terrain nu, non bâti</dd></div>
     </dl>
   </div>
   <div>
     <h2>Souhaits architecturaux</h2>
-    {ul(["Toiture à 4 pentes en tuiles, conforme aux règles de la commune",
-         "Façades enduites en deux teintes : gris clair et gris anthracite",
-         "Menuiseries gris anthracite, volets roulants à coffres intégrés",
-         "Jardin le plus végétalisé possible, clôture discrète, portail coulissant",
-         "Maison économe en énergie, chauffage par pompe à chaleur"], "list")}
+    {fiches.ul(["Toiture à 4 pentes en tuiles, conforme aux règles de la commune", "Façades enduites en deux teintes : gris clair et gris anthracite",
+                "Menuiseries de teinte gris anthracite, volets roulants à coffres intégrés", "Jardin le plus végétalisé possible, clôture discrète, portail coulissant",
+                "Maison économe en énergie, chauffage par pompe à chaleur"])}
+    <p class="small">Ces souhaits doivent être confrontés au PLU : certains pourraient ne pas être autorisés.</p>
   </div>
 </section>
-
-<section class="wrap section">
-  <h2>Programme</h2>
-  <p class="section-lead">Surfaces indicatives à comparer aux surfaces réellement obtenues dans l'esquisse.</p>
-  {prog}
+<section class="wrap section"><h2>Programme</h2><p class="section-lead">Surfaces indicatives, à comparer aux surfaces réellement obtenues dans l'esquisse.</p>{prog}</section>
+<section class="wrap section two-col">
+  <div><h2>Hypothèses de travail</h2>{hyp}</div>
+  <div><h2>Données du bureau d'études thermiques</h2><p class="section-lead">Valeurs fictives à visée pédagogique, pour l'attestation RE2020.</p>{bet}</div>
 </section>
-
-<section class="wrap section">
-  <h2>Documents fournis</h2>
-  {docs}
-</section>
-
+<section class="wrap section"><h2>Descriptif sommaire des ouvrages</h2>{desc}</section>
 <section class="wrap section two-col">
   <div>
     <h2>Conventions de nommage</h2>
     <dl class="kv kv-block">
       <div><dt>Maquette</dt><dd class="mono">TEBAA_NOM_Prenom_Villa.rvt</dd></div>
       <div><dt>Pièces PDF</dt><dd class="mono">NOM_Prenom_PC02_Plan-de-masse.pdf</dd></div>
+      <div><dt>Fiches</dt><dd class="mono">VILLA_U21_Seance-2_Travail_NOM_Prenom.pdf</dd></div>
       <div><dt>Indice</dt><dd>A à la création, puis B, C… à chaque modification transmise</dd></div>
     </dl>
   </div>
@@ -484,92 +454,25 @@ def page_dossier():
    └─ U23/</pre>
   </div>
 </section>
-
 <section class="wrap section">
   <h2>Registre des modifications</h2>
-  <p class="section-lead">À tenir à jour par chaque élève : toute modification transmise d'un pôle à l'autre y figure.</p>
-  {table(["Indice", "Date", "Pôle émetteur", "Pièce concernée", "Modification"],
-         [('<span class="mono">A</span>', '<span class="mono">08/01</span>', pole_tag("U22"), "Maquette", "Création à partir de l'esquisse"),
-          ('<span class="mono">B</span>', '<span class="mono">15/01</span>', pole_tag("U21"), "Maquette", "Exemple : recul porté à 3 m sur la voie"),
-          ('<span class="mono">…</span>', "", "", "", "")], "register")}
-</section>
-'''
-    return body
+  <p class="section-lead">Tenu par chaque élève : toute modification transmise d'un pôle à l'autre y figure.</p>
+  <div class="fiche" data-titre="Registre des modifications">{fiches.page_id("v-dossier") or ""}{fiches.liste("", ["Indice", "Date", "Pôle émetteur", "Pièce concernée", "Modification"], n=3, exemple=["A", "08/01", "U22", "Maquette", "Création à partir de l'esquisse"])}</div>
+</section>'''
+    return doc("Dossier client – Villa DUPONT", body, "dossier.html")
 
-def page_pole(k):
-    p = POLES[k]
-    comps = ""
-    for code, nom, inds in p["competences"]:
-        comps += f'<div class="comp"><p class="comp-code mono">{code}</p><h3>{e(nom)}</h3>{ul(inds, "checks")}</div>'
-    seances = ""
-    for i, (iso, date, duree, titre, prob, act, livr, res) in enumerate(p["seances"], 1):
-        seances += f'''<article class="seance" data-date="{iso}" id="s{i}">
-  <header class="seance-head">
-    <p class="seance-date"><span class="mono">{e(date)}</span><span>{e(duree)}</span></p>
-    <h3><span class="seance-num mono">{p["code"]}-{i:02d}</span> {e(titre)}</h3>
-    <span class="badge-next">Prochaine séance</span>
-  </header>
-  <p class="prob">{e(prob)}</p>
-  <div class="seance-grid">
-    <div><p class="label">On demande</p>{ul(act, "list")}</div>
-    <div class="seance-side">
-      <p class="label">Livrables</p><p>{e(livr)}</p>
-      <p class="label">Ressources</p><p class="res">{e(res)}</p>
-    </div>
-  </div>
-</article>'''
-    rec = table(["De", "Quand", "Contenu"], [(tags(a), f'<span class="mono">{e(b)}</span>', e(c)) for a, b, c in p["recoit"]])
-    tra = table(["Vers", "Quand", "Contenu"], [(tags(a), f'<span class="mono">{e(b)}</span>', e(c)) for a, b, c in p["transmet"]])
-    body = f'''
-<section class="hero wrap hero-{k}">
-  <p class="eyebrow">{e(p["epreuve"])}</p>
-  <h1><span class="code-big">{p["code"]}</span> {e(p["nom"])}</h1>
-  <p class="lead">{e(p["role"])}.</p>
-  <dl class="facts">
-    <div><dt>Créneau</dt><dd>{e(p["creneau"])}</dd></div>
-    <div><dt>Volume</dt><dd>{e(p["volume"])}</dd></div>
-    <div><dt>Séances</dt><dd>{len(p["seances"])}</dd></div>
-    <div><dt>Enseignant</dt><dd>{e(p["enseignant"])}</dd></div>
-  </dl>
-</section>
-
-<section class="wrap section">
-  <h2>Compétences évaluées</h2>
-  <div class="comps">{comps}</div>
-</section>
-
-<section class="wrap section pole-{k}">
-  <h2>Séances</h2>
-  <p class="section-lead">La prochaine séance est signalée ; les séances passées sont atténuées.</p>
-  <div class="seances">{seances}</div>
-</section>
-
-<section class="wrap section two-col">
-  <div><h2>Je reçois</h2>{rec}</div>
-  <div><h2>Je transmets</h2>{tra}</div>
-</section>
-
-<section class="wrap section">
-  <h2>Livrables évalués</h2>
-  {ul(p["livrables"], "deliverables")}
-</section>
-'''
-    return body
-
-PAGES = [
-    ("index.html", "Projet Villa DUPONT", page_index),
-    ("dossier.html", "Dossier client – Villa DUPONT", page_dossier),
-    ("u21.html", "U21 – Villa DUPONT", lambda: page_pole("u21")),
-    ("u22.html", "U22 – Villa DUPONT", lambda: page_pole("u22")),
-    ("u23.html", "U23 – Villa DUPONT", lambda: page_pole("u23")),
-]
 
 def build():
-    """Écrit les pages de la Villa dans ce dossier (villa/). Le style est partagé : ../assets/style.css"""
-    for fname, title, fn in PAGES:
-        with open(os.path.join(ROOT, fname), "w", encoding="utf-8") as f:
-            f.write(page(fname, title, fn(), fname, True))
+    pages = {"index.html": page_index(), "dossier.html": page_dossier()}
+    for u in ("u21", "u22", "u23"):
+        pages[f"{u}.html"] = page_pole(u)
+        for s in ALL[u]:
+            pages[s["fichier"]] = page_seance(s)
+    for f, html_ in pages.items():
+        with open(os.path.join(ROOT, f), "w", encoding="utf-8") as fh:
+            fh.write(html_)
+    return len(pages)
+
 
 if __name__ == "__main__":
-    build()
-    print("ok")
+    print(build(), "pages")

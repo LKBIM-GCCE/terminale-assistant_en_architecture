@@ -518,3 +518,76 @@ table.editable.fit th:nth-child(5) { width: 14%; }
 .memo-link:hover { background: #fff1e8; }
 .memo-link-num { font-size: .72rem; color: #c2410c; letter-spacing: .08em; }
 @media print { .memo-link { box-shadow: none; } }
+
+/* ===== Projet Villa : couleur du pôle, fiches à remplir, synthèse visuelle ===== */
+body.pole-u21 { --accent: var(--u21); --tint: var(--u21-tint); }
+body.pole-u23 { --accent: var(--u23); --tint: var(--u23-tint); }
+body.pole-u22 { --accent: var(--u22); --tint: var(--u22-tint); }
+body[class*="pole-"] .partie-duree, body[class*="pole-"] .methode summary { color: var(--accent); }
+body[class*="pole-"] .partie { border-left-color: var(--accent); }
+body[class*="pole-"] .partie-head { background: color-mix(in srgb, var(--tint) 60%, var(--sheet)); }
+body[class*="pole-"] .methode, body[class*="pole-"] .hero-band .problematique, body[class*="pole-"] .tl-item:hover, body[class*="pole-"] .tl-item.is-next { background: var(--tint); }
+body[class*="pole-"] .res-link { border-bottom-color: var(--accent); }
+body[class*="pole-"] .todo input, body[class*="pole-"] input[type="radio"] { accent-color: var(--accent); }
+body[class*="pole-"] input:focus, body[class*="pole-"] textarea:focus, body[class*="pole-"] select:focus { outline-color: var(--accent); }
+.hero-band .eyebrow .tag { margin-right: 0.3rem; }
+
+.eleve-bar { display: grid; gap: 0.5rem; padding: 0.9rem 1.1rem; background: var(--sheet); border: 1px solid var(--ink); border-left: 6px solid var(--accent); }
+.eleve-fields { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; }
+.eleve-fields label { display: grid; gap: 0.2rem; font-size: 0.85rem; font-weight: 600; flex: 1 1 14rem; }
+
+.fiche { border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--tint, var(--u22-tint)) 35%, var(--sheet)); padding: 0.9rem 1rem 1rem; display: grid; gap: 0.8rem; min-width: 0; }
+.fiche-titre { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 0.5rem; }
+.fiche-titre::before { content: "✎"; font-size: 1rem; color: var(--sheet); background: var(--accent); width: 1.6rem; height: 1.6rem; display: inline-grid; place-items: center; border-radius: 50%; flex: none; }
+.fiche-consigne { font-size: 0.9rem; color: var(--ink-soft); font-style: italic; }
+.field .aide { font-size: 0.8rem; color: var(--ink-soft); }
+.choix-label { font-size: 0.85rem; font-weight: 600; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pill { position: relative; cursor: pointer; }
+.pill input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.pill span { display: inline-block; padding: 0.3rem 0.8rem; border: 1.5px solid var(--line-strong); background: var(--sheet); font-size: 0.9rem; }
+.pill input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.pill input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+select { font: inherit; padding: 0.35rem 0.4rem; border: 1px solid var(--line-strong); background: var(--sheet); color: var(--ink); width: 100%; min-width: 7rem; }
+table.fill { min-width: 40rem; }
+table.fill.large { min-width: 72rem; }
+table.fill td { padding: 0.25rem 0.35rem; }
+table.fill td input[type="text"], table.fill td textarea { width: 100%; min-width: 7rem; }
+table.fill tbody th { font-weight: 500; min-width: 11rem; }
+table.fill td.donne { color: var(--ink-soft); white-space: nowrap; font-family: var(--font-mono); font-size: 0.88rem; }
+.btn-small { padding: 0.3rem 0.7rem; font-size: 0.88rem; }
+.btn-big { width: 100%; padding: 0.85rem 1rem; font-size: 1.02rem; background: var(--accent); border-color: var(--accent); color: #fff; }
+.box-pdf { border: 2px solid var(--accent); }
+.transmettre { padding: 0.6rem 0.8rem; border: 1px dashed var(--accent); background: var(--sheet); font-size: 0.92rem; }
+.transmettre .tag { margin-right: 0.3rem; font-weight: 600; }
+.etapes { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.35rem; }
+.etapes li::marker { color: var(--accent); font-weight: 600; font-family: var(--font-mono); }
+
+.synthese { margin-top: 1.5rem; border: 2px solid var(--ink); background: var(--sheet); padding: 1rem; display: grid; gap: 1rem; }
+.synthese-head { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; justify-content: space-between; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0.8rem; }
+.tile { border: 1.5px solid var(--accent); display: grid; align-content: start; gap: 0.3rem; padding: 0 0 0.8rem; background: var(--sheet); }
+.tile-titre { background: var(--accent); color: #fff; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; padding: 0.35rem 0.7rem; }
+.tile-gros { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--accent); padding: 0.2rem 0.7rem 0; line-height: 1.05; }
+.tile-texte { font-size: 0.9rem; padding: 0 0.7rem; }
+
+.res-link.res-pdf::after { content: " PDF"; font-size: 0.7rem; font-family: var(--font-mono); color: var(--ink-soft); }
+.res-link.res-dwg::after { content: " DWG ↓"; font-size: 0.7rem; font-family: var(--font-mono); color: var(--ink-soft); }
+.res-link.is-missing::after { content: " · dossier partagé"; }
+.res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+.res-grid .note { display: grid; gap: 0.6rem; align-content: start; background: var(--sheet); border: 1px solid var(--ink); padding: 1rem; }
+.res-grid h3 { font-size: 1.25rem; }
+.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0.8rem; }
+.how > div { background: var(--sheet); border: 1px solid var(--ink); padding: 0.9rem 1rem; display: grid; gap: 0.4rem; align-content: start; }
+.how-num { font-size: 1.8rem; color: var(--accent); line-height: 1; }
+.plan-link { text-decoration: none; display: grid; gap: 0.15rem; padding: 0.2rem 0.3rem; border-left: 3px solid var(--line); }
+.plan-link:hover { background: var(--now); }
+.plan-link.pole-u21 { border-left-color: var(--u21); }
+.plan-link.pole-u22 { border-left-color: var(--u22); }
+.plan-link.pole-u23 { border-left-color: var(--u23); }
+.seance-card .small { color: var(--ink-soft); }
+@media (max-width: 640px) { .tile-gros { font-size: 1.6rem; } }
+.table-scroll { position: relative; }
+body[class*="pole-"] .problematique { border-left-color: var(--accent); }
+.eleve-bar { margin-top: 1.2rem; }
+.seance-main { min-width: 0; } .partie-body .mono, .etapes .mono { overflow-wrap: anywhere; }

@@ -44,8 +44,9 @@ PROJETS = [
      "image": "assets/img/mdqb-perspective.jpg", "alt": "Perspective de la maison de quartier Bagatelle", "nb": 5},
     {"slug": "villa", "titre": "Villa DUPONT, Quillan", "code": "VILLA",
      "statut": "À venir", "periode": "04/01 → 05/02/2027", "unite": "U21 · U22 · U23",
-     "resume": "Dossier de permis de construire d'une maison individuelle, en trois pôles.",
-     "image": "assets/img/villa-permis.jpg", "alt": "Illustration : maison et dossier de permis de construire", "nb": 0},
+     "resume": "Dossier de permis de construire d'une maison individuelle : trois pôles en parallèle, fiches à remplir en ligne et PDF à votre nom.",
+     "image": "assets/img/villa-facade-est.jpg", "alt": "Esquisse de la façade Est de la villa", "nb": 15,
+     "dates": "2027-01-04 2027-01-07 2027-01-08 2027-01-11 2027-01-14 2027-01-15 2027-01-18 2027-01-21 2027-01-22 2027-01-25 2027-01-28 2027-01-29 2027-02-01 2027-02-04 2027-02-05"},
 ]
 
 # =====================================================================
@@ -457,7 +458,7 @@ def page_classe():
     cards = ""
     for i, p in enumerate(PROJETS, 1):
         on = p["statut"] == "En cours"
-        dates = " ".join(s["date"] for s in SEANCES) if p["slug"] == "mdqb" else ""
+        dates = " ".join(s["date"] for s in SEANCES) if p["slug"] == "mdqb" else p.get("dates", "")
         prog = (f'<div class="progress" data-dates="{dates}"><span class="progress-bar"></span>'
                 f'<span class="progress-label mono">0 / {p["nb"]} séances</span></div>') if p["nb"] else '<div class="progress is-off"><span class="progress-label">Démarrage le 4 janvier</span></div>'
         cards += f'''<a class="projet-card{" is-on" if on else ""}" href="{p["slug"]}/index.html">
