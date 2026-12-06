@@ -16,10 +16,6 @@ def s1():
                    ("S", "Les éléments d'un paysage urbain : gabarits, toitures, teintes, clôtures, végétation"),
                    ("F", "Choisir un **point de vue** pertinent et le **repérer** sur un plan (cône de vue)"),
                    ("F", "Décrire un site avec le vocabulaire professionnel")],
-        "synthese": [("Environnement proche", "PC07", "Le terrain et ses abords immédiats, vus depuis la rue."),
-                     ("Environnement lointain", "PC08", "Le terrain dans le paysage : la photo montre comment le projet s'inscrit dans le quartier."),
-                     ("Insertion", "PC06", "Le projet dessiné dans la photo du site, au même point de vue et à la bonne échelle."),
-                     ("Repérage", "① ②", "Chaque prise de vue est repérée par un cône de vue numéroté sur le plan de situation ou de masse.")],
         "parties": [
             ("15 min", "Lancement", "<p>Présentation du pôle image : ce que vous produirez d'ici le 4 février (photos, perspective, notice, maquette d'étude).</p>"),
             ("45 min", "Lire le site",
@@ -61,10 +57,6 @@ def s2():
                    ("S", "La différence entre perspective **cavalière**, **axonométrique** et **conique**"),
                    ("F", "Construire une perspective conique à **deux points de fuite** à partir d'un plan et d'une façade"),
                    ("F", "Reporter les hauteurs à partir d'une **ligne de mesure**")],
-        "synthese": [("Ligne d'horizon", "1,60 m", "La ligne d'horizon est à hauteur des yeux de l'observateur debout."),
-                     ("Fuyantes", "2 PF", "Les deux familles de lignes horizontales du bâtiment fuient vers deux points placés sur la ligne d'horizon."),
-                     ("Verticales", "Restent verticales", "En perspective à deux points de fuite, les arêtes verticales restent verticales et parallèles."),
-                     ("Hauteurs", "Ligne de mesure", "Les hauteurs se reportent en vraie grandeur sur l'arête la plus proche, puis fuient vers les PF.")],
         "parties": [
             ("30 min", "Principes",
              "<p>Le professeur présente la méthode au tableau sur un volume simple. Répondez, puis faites l'exercice du cube sur papier.</p>"
@@ -105,10 +97,6 @@ def s3():
                    ("S", "Les **plans** d'une image : premier plan, sujet, arrière-plan"),
                    ("F", "Mettre au net un dessin : **hiérarchie des traits**, ombres, végétation"),
                    ("F", "Constituer une **planche de teintes et matériaux** cohérente et conforme")],
-        "synthese": [("Le trait", "3 épaisseurs", "Trait fort pour les contours proches, moyen pour les ouvertures, fin pour les détails et l'arrière-plan."),
-                     ("La couleur", "Conforme PLU", "Enduit taloché d'une teinte non blanche, tuiles de teinte terre cuite, teintes de menuiseries autorisées."),
-                     ("La profondeur", "3 plans", "Premier plan (clôture, végétation), sujet (la maison), arrière-plan (ciel, collines)."),
-                     ("La cohérence", "1 seule planche", "Les teintes de la perspective, des façades, de la notice et de l'insertion sont les mêmes.")],
         "parties": [
             ("50 min", "Mise au net",
              "<p>Sur calque ou sur la construction gommée : repassez les traits utiles au feutre fin, ajoutez le terrain, la clôture, le portail et la végétation projetée.</p>"
@@ -149,10 +137,6 @@ def s4():
                    ("S", "La différence entre décrire un projet et recopier une règle"),
                    ("F", "Rédiger une notice **claire, structurée et argumentée**"),
                    ("F", "Vérifier la **cohérence** des chiffres avec le Cerfa et les plans")],
-        "synthese": [("Structure", "7 rubriques", "État initial, aménagement, implantation, limites, matériaux, espaces libres, accès."),
-                     ("Rédaction", "Au présent", "Phrases courtes, sans jargon : la notice est lue par l'instructeur et parfois par les voisins."),
-                     ("Contenu", "Le projet", "On décrit le projet (« tuiles de teinte terre cuite »), pas la règle (« conformément à l'article… »)."),
-                     ("Cohérence", "Mêmes chiffres", "Surfaces, hauteurs et teintes identiques au Cerfa, aux plans et à l'insertion.")],
         "parties": [
             ("15 min", "Lire une notice", "<p>Analyse collective d'une notice réelle projetée : qu'apprend-on qu'on ne voit pas sur les plans ?</p>"),
             ("85 min", "Rédiger la notice de la villa",
@@ -186,10 +170,6 @@ def s5():
                    ("S", "Le passage des cotes réelles aux cotes de maquette : **échelle**"),
                    ("F", "Réaliser une maquette volumétrique **à l'échelle** et **cohérente** avec les plans"),
                    ("F", "Corriger une pièce écrite d'après un **contrôle**")],
-        "synthese": [("Échelle", "1/200", "1 m réel = 5 mm sur la maquette. 17,86 m → 89 mm."),
-                     ("Simplicité", "Volumes", "On représente les masses (murs, toiture, terrain), pas les menuiseries ni les détails."),
-                     ("Contexte", "Le socle", "Le terrain et ses limites donnent l'implantation et les reculs."),
-                     ("Contrôle", "Cotes", "Chaque dimension de la maquette se vérifie sur les plans de l'esquisse.")],
         "parties": [
             ("25 min", "Préparer les gabarits",
              "<p>Calculez les dimensions de maquette au 1/200, puis tracez les gabarits sur le carton plume (épaisseur 3 mm).</p>"

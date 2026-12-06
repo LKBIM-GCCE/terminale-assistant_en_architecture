@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=01f55e4d">
+<link rel="stylesheet" href="../assets/style.css?v=a4ec4e36">
 </head>
-<body class="villa-seance pole-u22" data-projet="Villa DUPONT" data-unite="U22" data-seance="Séance 1" data-titre="Démarrer la maquette" data-couleur="#2f7a55" data-enseignant="M. Lormeau">
+<body class="villa-seance pole-u22" data-projet="Villa DUPONT" data-unite="U22" data-seance="Séance 1" data-titre="Démarrer la maquette" data-couleur="#2f7a55" data-enseignant="M. Lormeau" data-pole-nom="Production BIM" data-jour="Ven. 8/01">
 <header class="site-header">
   <div class="wrap header-inner">
     <a href="../index.html" class="brand">
@@ -65,10 +65,18 @@
   <div class="partie-head"><span class="partie-duree mono">20 min</span><h3>Bilan</h3></div>
   <div class="partie-body"><p>Enregistrez (indice A), téléchargez votre relevé en PDF.</p></div>
 </li></ol>
-    <section class="synthese">
-      <div class="synthese-head"><h2>Fiche synthèse</h2><button type="button" class="btn btn-ghost" data-pdf-action="synthese">Télécharger la fiche synthèse (PDF)</button></div>
-      <div class="tiles"><div class="tile" data-tile><p class="tile-titre">Référence</p><p class="tile-gros">±0,00</p><p class="tile-texte">Le sol fini du RdC est l&#x27;altitude zéro. TN à -0,04 m, égout à +3,00 m, plafond à +2,50 m.</p></div><div class="tile" data-tile><p class="tile-titre">Mur du logement</p><p class="tile-gros">43,1 cm</p><p class="tile-texte">Enduit 2 + isolant 15 + brique 20 + doublage 4,8 + BA13 1,3. Le garage : 37 cm.</p></div><div class="tile" data-tile><p class="tile-titre">Sens de tracé</p><p class="tile-gros">Horaire</p><p class="tile-texte">Revit place la face extérieure à gauche du tracé : en tournant dans le sens horaire, l&#x27;enduit est dehors.</p></div><div class="tile" data-tile><p class="tile-titre">Fond de plan</p><p class="tile-gros">Lier + épingler</p><p class="tile-texte">Un DWG lié ne surcharge pas la maquette. Épinglé, il ne bouge plus.</p></div></div>
-    </section>
+    <section class="synthese" data-objectif="Démarrer une maquette fiable à partir de l&#x27;esquisse : gabarit, fond de plan, niveaux, murs, cloisons et plancher bas.">
+  <div class="synthese-top"><h2>Fiche synthèse</h2><button type="button" class="btn btn-ghost" data-pdf-action="synthese">Télécharger la fiche synthèse (PDF)</button></div>
+  <div class="syn-sheet">
+    <div class="syn-head">
+      <div class="syn-code mono">U22<br>S1</div>
+      <div class="syn-head-t"><p class="syn-kicker">Fiche synthèse</p><p class="syn-title">Démarrer la maquette</p>
+        <p class="syn-meta">Villa DUPONT · Production BIM · Ven. 8/01</p></div>
+    </div>
+    <p class="syn-obj"><b>Objectif de la séance :</b> Démarrer une maquette fiable à partir de l&#x27;esquisse : gabarit, fond de plan, niveaux, murs, cloisons et plancher bas.</p>
+    <h3 class="syn-h" data-syn="h">1. Les références du projet</h3><div class="table-scroll"><table class="syn-table" data-syn="table"><thead><tr><th>Niveau</th><th>Altitude</th><th>Rôle</th></tr></thead><tbody><tr><td>EGOUT</td><td>+3,00 m</td><td>Arase des murs, départ de la toiture</td></tr><tr><td>PLAFOND</td><td>+2,50 m</td><td>Sous-face des plafonds</td></tr><tr><td>RDC FINI</td><td>±0,00 m</td><td>Sol fini, référence du projet</td></tr><tr><td>TN</td><td>-0,04 m</td><td>Terrain naturel</td></tr><tr><td>SOUBASSEMENT</td><td>-0,50 m</td><td>Fondations</td></tr></tbody></table></div><h3 class="syn-h" data-syn="h">2. Les types de parois</h3><div class="table-scroll"><table class="syn-table" data-syn="table"><thead><tr><th>Type</th><th>Composition (ext. → int.)</th><th>Épaisseur</th></tr></thead><tbody><tr><td>EXT_ITE15_Brique20_Doublage48_BA13</td><td>Enduit 2 + isolant 15 + brique 20 + doublage 4,8 + BA13 1,3</td><td>43,1 cm</td></tr><tr><td>EXT_Garage_ITE15_Brique20</td><td>Enduit 2 + isolant 15 + brique 20</td><td>37 cm</td></tr><tr><td>INT_Cloison_72-48</td><td>BA13 + ossature 48 + BA13</td><td>7,2 cm</td></tr></tbody></table></div><h3 class="syn-h" data-syn="h">3. Les bons gestes</h3><ul class="syn-ul" data-syn="ul"><li><b>Lier</b> le DWG (pas importer), puis l&#x27;<b>épingler</b>.</li><li>Murs extérieurs : justification au nu extérieur, tracé dans le <b>sens horaire</b>.</li><li>Hauteurs contraintes aux niveaux : murs à EGOUT, cloisons à PLAFOND.</li><li>Contrôler en 3D et en coupe.</li></ul><div class="syn-box" data-syn="box" data-titre="À retenir"><p class="syn-box-t">À retenir</p><p>L&#x27;épaisseur des murs fixe la surface de plancher : avec 43,1 cm, la villa reste sous <b>150 m²</b>. Un type faux, et le projet change de régime.</p></div>
+  </div>
+</section>
   </div>
   <aside class="seance-aside">
     <div class="box box-pdf">
@@ -94,7 +102,7 @@
     </table>
   </div>
 </footer>
-<script src="../assets/site.js?v=01f55e4d"></script>
-<script src="../assets/fiche-pdf.js?v=01f55e4d"></script>
+<script src="../assets/site.js?v=a4ec4e36"></script>
+<script src="../assets/fiche-pdf.js?v=a4ec4e36"></script>
 </body>
 </html>

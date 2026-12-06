@@ -17,10 +17,6 @@ def s1():
                    ("S", "La composition d'un **mur composé** : couches, fonctions, noyau, épaisseur totale"),
                    ("F", "Caler un DWG, contrôler les **niveaux** et le **quadrillage**"),
                    ("F", "Modéliser murs, cloisons et plancher bas avec le **bon type** et la **bonne justification**")],
-        "synthese": [("Référence", "±0,00", "Le sol fini du RdC est l'altitude zéro. TN à -0,04 m, égout à +3,00 m, plafond à +2,50 m."),
-                     ("Mur du logement", "43,1 cm", "Enduit 2 + isolant 15 + brique 20 + doublage 4,8 + BA13 1,3. Le garage : 37 cm."),
-                     ("Sens de tracé", "Horaire", "Revit place la face extérieure à gauche du tracé : en tournant dans le sens horaire, l'enduit est dehors."),
-                     ("Fond de plan", "Lier + épingler", "Un DWG lié ne surcharge pas la maquette. Épinglé, il ne bouge plus.")],
         "parties": [
             ("20 min", "Ouvrir le gabarit et paramétrer",
              ol(["Ouvrez le gabarit <span class=\"mono\">TEBAA_Villa.rte</span> fourni et enregistrez le projet sous <span class=\"mono\">TEBAA_NOM_Prenom_Villa.rvt</span> dans <span class=\"mono\">02_Maquette</span> (3 sauvegardes maximum).",
@@ -72,10 +68,6 @@ def s2():
                    ("S", "La traçabilité d'une modification : **indice**, registre"),
                    ("F", "Proposer et **justifier** une solution à un problème identifié"),
                    ("F", "Placer et repérer les **menuiseries**, éditer une **nomenclature**")],
-        "synthese": [("Modifier", "Justifier", "Chaque modification appliquée a une solution argumentée et ses effets sur le projet identifiés."),
-                     ("Tracer", "Indice B", "Toute modification transmise fait monter l'indice et s'inscrit au registre."),
-                     ("Repérer", "F01 · P01", "Chaque menuiserie porte un repère unique (Marque) et une étiquette."),
-                     ("Contrôler", "Nomenclature", "La nomenclature compte et dimensionne les menuiseries : elle sert au contrôle et au descriptif.")],
         "parties": [
             ("40 min", "Appliquer les fiches de modification",
              "<p>Pour chaque fiche reçue d'U21 : choisissez une solution, appliquez-la, notez ses effets sur le projet.</p>"
@@ -112,10 +104,6 @@ def s3():
                    ("S", "Le contenu obligatoire d'un **plan de masse PC02**"),
                    ("F", "Modéliser une **toiture à quatre pentes** avec débord et pente imposée"),
                    ("F", "Modéliser le **terrain** et les **limites**, coter les reculs")],
-        "synthese": [("Toiture", "30 %", "Quatre pentes, toutes les lignes définissent la pente. Débord de 50 cm depuis le nu de l'enduit."),
-                     ("Hauteur", "≈ 4,58 m", "Faîtage moins terrain naturel. Le PLU autorise 9 m au maximum."),
-                     ("Implantation", "3 m / H/2", "3 m de la voie ; H/2 et au moins 3 m des limites séparatives et du fond."),
-                     ("Plan de masse", "1/200", "Cotes en 3 dimensions, reculs, accès, stationnement, réseaux, plantations, Nord, cônes de vue.")],
         "parties": [
             ("60 min", "Toiture et plafonds",
              ol(["Vue en plan EGOUT : Toit par tracé, mode <b>Choisir des murs</b>, débord 50 cm, « Définit la pente » cochée sur toutes les lignes.",
@@ -166,10 +154,6 @@ def s4():
                    ("S", "La justification de la **surface de plancher** par un plan de surface"),
                    ("F", "Annoter façades et coupes : **niveaux**, **matériaux**, **teintes**"),
                    ("F", "Mettre en page des **feuilles A3** avec cartouche et exporter en PDF nommés")],
-        "synthese": [("Façades", "PC05", "Les 4 façades et la toiture : niveaux TN, égout, faîtage ; matériaux et teintes."),
-                     ("Coupe", "PC03", "Le profil du terrain naturel et du terrain fini, l'implantation en hauteur."),
-                     ("Surface", "≈ 147 m²", "Plan de surface au nu intérieur, garage exclu : il confirme le calcul d'U21."),
-                     ("Feuilles", "1 pièce = 1 feuille", "Titre, numéro de pièce, échelle, Nord, cartouche complet ; PDF nommés selon le bordereau.")],
         "parties": [
             ("50 min", "Façades",
              ol(["Ouvrez les quatre élévations ; appliquez les matériaux de la planche des teintes d'U23.",
@@ -218,10 +202,6 @@ def s5():
                    ("S", "La constitution d'un **seuil de baie** de plain-pied (sans marche)"),
                    ("F", "Produire un rendu **Twinmotion** et l'insérer dans une photo du site"),
                    ("F", "Dessiner un **détail à main levée** à l'échelle, matériaux désignés")],
-        "synthese": [("Insertion", "Même point de vue", "Le rendu reprend la position et la focale de la photo PC06 ; l'échelle se cale sur un élément connu."),
-                     ("Twinmotion", "PNG transparent", "Le rendu avec fond transparent se superpose proprement à la photo du site."),
-                     ("Détail", "1/5", "Coupe verticale du seuil : dallage, isolant, chape, revêtement, menuiserie, appui, désignation de chaque matériau."),
-                     ("Rendu", ".rvt + .ifc", "La maquette se rend au format natif et au format d'échange IFC, comme à l'épreuve E22.")],
         "parties": [
             ("40 min", "Corrections après contrôle",
              fiche("A · Corrections",

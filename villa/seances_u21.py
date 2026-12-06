@@ -22,10 +22,6 @@ def s1():
                    ("S", "Les phases d'un projet et le moment du **permis de construire** (fin d'APD)"),
                    ("F", "Choisir l'autorisation adaptée : **rien, DP, PC ou PA**"),
                    ("F", "Trouver le **zonage**, les **références cadastrales** et les **risques** sur les sites officiels")],
-        "synthese": [("Qui fait quoi", "MOA / MOE", "Le maître d'ouvrage commande, finance et dépose le permis. Le maître d'œuvre conçoit et prépare le dossier."),
-                     ("Seuil architecte", "150 m²", "Au-delà de 150 m² de surface de plancher, un particulier doit faire appel à un architecte."),
-                     ("Autorisation", "PC", "Construction neuve de plus de 20 m² : permis de construire (Cerfa 13406 pour une maison)."),
-                     ("Le terrain", "2 549 m²", "Deux parcelles au même propriétaire = une seule unité foncière : les règles s'appliquent à l'ensemble.")],
         "parties": [
             ("20 min", "Lancement : l'agence et le projet",
              "<p>Présentation de l'agence (trois pôles : U21, U22, U23), du dossier client et du rendu du 5 février. Lisez le dossier client et complétez la fiche.</p>"
@@ -98,10 +94,6 @@ def s2():
                    ("S", "Le vocabulaire : alignement, limite séparative, unité foncière, hauteur absolue, pleine terre"),
                    ("F", "Traduire une règle du PLU en **contrainte chiffrée** et la confronter au projet"),
                    ("F", "Rédiger une **fiche de demande de modification** claire et sourcée")],
-        "synthese": [("Recul sur voie", "≥ 3 m", "Mesuré depuis l'alignement (limite terrain / voie), jusqu'au nu de la façade."),
-                     ("Limites séparatives", "H/2 ≥ 3 m", "Distance au moins égale à la moitié de la hauteur, jamais inférieure à 3 m. Pas de recul sur la limite interne AD 276 / AD 277."),
-                     ("Toiture", "25 à 35 %", "Toiture en pente, tuiles de teinte terre cuite. Pas de PAC en toiture."),
-                     ("Pleine terre", "≥ 60 %", "Terrain de plus de 2 000 m² : au moins 60 % de pleine terre, soit environ 1 530 m².")],
         "parties": [
             ("20 min", "Lire le règlement de la zone UB",
              "<p>Ouvrez le règlement du PLUi. Repérez les trois parties utiles et notez les pages.</p>"
@@ -153,10 +145,6 @@ def s3():
                    ("S", "Les réglementations d'une maison neuve : **RE2020**, **parasismique**, **argiles**, accessibilité, incendie"),
                    ("F", "Comparer un **programme** aux surfaces réellement obtenues"),
                    ("F", "Rédiger une **note d'études** exploitable par l'équipe projet")],
-        "synthese": [("Analyser", "3 volets", "Fonctionnel (usage, surfaces), réglementaire (PLU, risques, normes), culturel (site, architecture locale)."),
-                     ("Environnement", "RE2020", "Maison neuve : attestation jointe au permis (Bbio ≤ Bbio max), puis attestation à l'achèvement."),
-                     ("Séisme", "Zone 3", "Sismicité modérée : règles parasismiques applicables (chaînages), pas d'attestation au PC pour une maison."),
-                     ("Accessibilité", "Exemptée", "Maison construite pour le propre usage du maître d'ouvrage. Le plain-pied reste un atout.")],
         "parties": [
             ("45 min", "Analyse fonctionnelle",
              "<p>Comparez le programme du client aux surfaces de l'esquisse, puis analysez l'organisation de la maison.</p>"
@@ -224,10 +212,6 @@ def s4():
                    ("S", "Les **déductions** de la surface de plancher pour une maison (garage, murs extérieurs, trémies)"),
                    ("F", "Calculer les surfaces à partir d'un plan et vérifier la **pleine terre**"),
                    ("F", "Remplir le **Cerfa 13406** en cohérence avec les surfaces")],
-        "synthese": [("Surface de plancher", "Nu intérieur", "Murs extérieurs exclus, cloisons comprises, garage déduit. Elle fixe le seuil des 150 m²."),
-                     ("Emprise au sol", "Nu extérieur", "Projection du bâtiment, garage compris. Terrasse non couverte et débord de toit exclus."),
-                     ("Surface taxable", "Garage compris", "Comme la surface de plancher, mais le garage reste compté : elle sert à la taxe d'aménagement."),
-                     ("Contrôle", "SP < ST < ES", "Surface de plancher < surface taxable < emprise au sol. Sinon, il y a une erreur.")],
         "parties": [
             ("30 min", "Exercice d'application",
              "<p>Maison de plain-pied, rectangle extérieur de 12,00 × 9,00 m, murs extérieurs de 30 cm, garage intérieur de 3,00 × 6,00 m, combles perdus, "
@@ -311,10 +295,6 @@ def s5():
                    ("S", "Le circuit d'un dépôt dématérialisé : **AEE**, **ARE**, délai d'instruction"),
                    ("F", "Contrôler la **complétude** et la **cohérence** d'un dossier de permis"),
                    ("F", "Rédiger une **demande de pièces complémentaires** précise")],
-        "synthese": [("Au dépôt", "Bbio ≤ max", "Le besoin bioclimatique du projet doit être inférieur au Bbio max (58 ≤ 63). Le DH est vérifié aussi."),
-                     ("Instruction", "2 mois", "Délai pour une maison individuelle, qui ne démarre qu'une fois le dossier complet."),
-                     ("Cohérence", "1 écart", "Une seule différence entre deux pièces suffit à déclencher une demande de pièces complémentaires."),
-                     ("Traçabilité", "AEE + ARE", "Accusé d'enregistrement puis accusé de réception : la preuve de ce qui a été déposé.")],
         "parties": [
             ("40 min", "Attestation RE2020",
              "<p>Reprenez les données du bureau d'études thermiques (dossier client, § 5).</p>"

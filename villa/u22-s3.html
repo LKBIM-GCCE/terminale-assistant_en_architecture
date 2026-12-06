@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=01f55e4d">
+<link rel="stylesheet" href="../assets/style.css?v=a4ec4e36">
 </head>
-<body class="villa-seance pole-u22" data-projet="Villa DUPONT" data-unite="U22" data-seance="Séance 3" data-titre="Toiture, site et plan de masse" data-couleur="#2f7a55" data-enseignant="M. Lormeau">
+<body class="villa-seance pole-u22" data-projet="Villa DUPONT" data-unite="U22" data-seance="Séance 3" data-titre="Toiture, site et plan de masse" data-couleur="#2f7a55" data-enseignant="M. Lormeau" data-pole-nom="Production BIM" data-jour="Ven. 22/01">
 <header class="site-header">
   <div class="wrap header-inner">
     <a href="../index.html" class="brand">
@@ -62,10 +62,18 @@
   <div class="partie-head"><span class="partie-duree mono">10 min</span><h3>Bilan</h3></div>
   <div class="partie-body"><p>Enregistrez l'indice C. La maquette sera exploitée par U23 et contrôlée par U21.</p></div>
 </li></ol>
-    <section class="synthese">
-      <div class="synthese-head"><h2>Fiche synthèse</h2><button type="button" class="btn btn-ghost" data-pdf-action="synthese">Télécharger la fiche synthèse (PDF)</button></div>
-      <div class="tiles"><div class="tile" data-tile><p class="tile-titre">Toiture</p><p class="tile-gros">30 %</p><p class="tile-texte">Quatre pentes, toutes les lignes définissent la pente. Débord de 50 cm depuis le nu de l&#x27;enduit.</p></div><div class="tile" data-tile><p class="tile-titre">Hauteur</p><p class="tile-gros">≈ 4,58 m</p><p class="tile-texte">Faîtage moins terrain naturel. Le PLU autorise 9 m au maximum.</p></div><div class="tile" data-tile><p class="tile-titre">Implantation</p><p class="tile-gros">3 m / H/2</p><p class="tile-texte">3 m de la voie ; H/2 et au moins 3 m des limites séparatives et du fond.</p></div><div class="tile" data-tile><p class="tile-titre">Plan de masse</p><p class="tile-gros">1/200</p><p class="tile-texte">Cotes en 3 dimensions, reculs, accès, stationnement, réseaux, plantations, Nord, cônes de vue.</p></div></div>
-    </section>
+    <section class="synthese" data-objectif="Modéliser une toiture conforme au PLU, implanter la maison sur son terrain et produire le plan de masse PC02.">
+  <div class="synthese-top"><h2>Fiche synthèse</h2><button type="button" class="btn btn-ghost" data-pdf-action="synthese">Télécharger la fiche synthèse (PDF)</button></div>
+  <div class="syn-sheet">
+    <div class="syn-head">
+      <div class="syn-code mono">U22<br>S3</div>
+      <div class="syn-head-t"><p class="syn-kicker">Fiche synthèse</p><p class="syn-title">Toiture, site et plan de masse</p>
+        <p class="syn-meta">Villa DUPONT · Production BIM · Ven. 22/01</p></div>
+    </div>
+    <p class="syn-obj"><b>Objectif de la séance :</b> Modéliser une toiture conforme au PLU, implanter la maison sur son terrain et produire le plan de masse PC02.</p>
+    <h3 class="syn-h" data-syn="h">1. La toiture à quatre pentes</h3><div class="table-scroll"><table class="syn-table" data-syn="table"><thead><tr><th>Réglage</th><th>Valeur</th></tr></thead><tbody><tr><td>Mode</td><td>Choisir des murs, toutes les lignes définissent la pente</td></tr><tr><td>Pente</td><td>30 % (PLU : 25 à 35 %)</td></tr><tr><td>Débord</td><td>50 cm depuis le nu de l&#x27;enduit</td></tr><tr><td>Niveau de base</td><td>EGOUT</td></tr><tr><td>Hauteur absolue</td><td>≈ 4,58 m (≤ 9 m)</td></tr></tbody></table></div><h3 class="syn-h" data-syn="h">2. Implanter et vérifier</h3><ul class="syn-ul" data-syn="ul"><li>Lier le cadastre, contrôler l&#x27;échelle, orienter le Nord.</li><li>Tracer les limites de propriété, comparer aux contenances.</li><li>Créer le terrain au niveau TN, subdiviser allée, terrasse, stationnement.</li><li>Coter les reculs : 3 m sur voie, H/2 et 3 m minimum ailleurs.</li></ul><h3 class="syn-h" data-syn="h">3. Le contenu du plan de masse PC02</h3><ul class="syn-ul" data-syn="ul"><li>Construction cotée en trois dimensions</li><li>Reculs, accès, stationnement, clôture</li><li>Raccordements aux réseaux et eaux pluviales</li><li>Plantations</li><li>Nord, échelle 1/200, cônes de vue PC07 et PC08</li></ul><div class="syn-box" data-syn="box" data-titre="À retenir"><p class="syn-box-t">À retenir</p><p>Le plan de masse est la pièce qui <b>démontre</b> l&#x27;implantation : chaque règle du PLU vérifiée doit s&#x27;y lire par une cote.</p></div>
+  </div>
+</section>
   </div>
   <aside class="seance-aside">
     <div class="box box-pdf">
@@ -91,7 +99,7 @@
     </table>
   </div>
 </footer>
-<script src="../assets/site.js?v=01f55e4d"></script>
-<script src="../assets/fiche-pdf.js?v=01f55e4d"></script>
+<script src="../assets/site.js?v=a4ec4e36"></script>
+<script src="../assets/fiche-pdf.js?v=a4ec4e36"></script>
 </body>
 </html>

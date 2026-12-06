@@ -14,6 +14,7 @@ sys.path.insert(0, ROOT)
 import fiches
 from data import PROJET, POLES, PLANNING, ECHANGES, PIECES_PC, PROGRAMME
 import seances_u21, seances_u22, seances_u23
+from syntheses import S as SYNTH
 
 e = html.escape
 MODS = {"u21": seances_u21, "u22": seances_u22, "u23": seances_u23}
@@ -126,6 +127,39 @@ def lien(href, label):
     return f'<a class="res-link res-{ico}" href="{e(href)}"{tgt}{dl}>{e(label)}</a>'
 
 
+# ------------------------------------------------------------------ fiche synthèse
+def bloc_synthese(s):
+    u, p = s["u"], POLES[s["u"]]
+    d = SYNTH[u, s["n"]]
+    out = ""
+    for b in d["blocs"]:
+        k = b[0]
+        if k == "h":
+            out += f'<h3 class="syn-h" data-syn="h">{md(b[1])}</h3>'
+        elif k == "p":
+            out += f'<p class="syn-p" data-syn="p">{md(b[1])}</p>'
+        elif k == "ul":
+            out += '<ul class="syn-ul" data-syn="ul">' + "".join(f"<li>{md(i)}</li>" for i in b[1]) + "</ul>"
+        elif k == "table":
+            th = "".join(f"<th>{e(c)}</th>" for c in b[1])
+            tb = "".join("<tr>" + "".join(f"<td>{md(c)}</td>" for c in r) + "</tr>" for r in b[2])
+            out += f'<div class="table-scroll"><table class="syn-table" data-syn="table"><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>'
+        elif k == "box":
+            out += f'<div class="syn-box" data-syn="box" data-titre="{e(b[1])}"><p class="syn-box-t">{e(b[1])}</p><p>{md(b[2])}</p></div>'
+    return f'''<section class="synthese" data-objectif="{e(d["objectif"])}">
+  <div class="synthese-top"><h2>Fiche synthèse</h2><button type="button" class="btn btn-ghost" data-pdf-action="synthese">Télécharger la fiche synthèse (PDF)</button></div>
+  <div class="syn-sheet">
+    <div class="syn-head">
+      <div class="syn-code mono">{p["code"]}<br>S{s["n"]}</div>
+      <div class="syn-head-t"><p class="syn-kicker">Fiche synthèse</p><p class="syn-title">{e(s["titre"])}</p>
+        <p class="syn-meta">Villa DUPONT · {e(p["nom"])} · {e(s["jour"])}</p></div>
+    </div>
+    <p class="syn-obj"><b>Objectif de la séance :</b> {e(d["objectif"])}</p>
+    {out}
+  </div>
+</section>'''
+
+
 # ------------------------------------------------------------------ page séance
 def page_seance(s):
     u, p = s["u"], POLES[s["u"]]
@@ -141,15 +175,15 @@ def page_seance(s):
         lis = "".join(f'<li><label><input type="checkbox" data-store="{s["pid"]}-acq-{i}"> <span>{md(t)}</span></label></li>'
                       for i, (k, t) in enumerate(s["acquis"]) if k == kind)
         acq += f'<div><p class="label">{titre}</p><ul class="todo">{lis}</ul></div>'
-    tiles = "".join(f'''<div class="tile" data-tile><p class="tile-titre">{e(t)}</p><p class="tile-gros">{e(g)}</p><p class="tile-texte">{e(x)}</p></div>'''
-                    for t, g, x in s["synthese"])
+    synth = bloc_synthese(s)
     donne = "".join(f"<li>{lien(h, l)}</li>" for h, l in s["donne"])
     check = "".join(f'<li><label><input type="checkbox" data-store="{s["pid"]}-chk-{i}"> <span>{e(c)}</span></label></li>' for i, c in enumerate(s["check"]))
     i = s["n"] - 1
     prev = f'<a class="btn btn-ghost" href="{liste_s[i-1]["fichier"]}">← Séance {i}</a>' if i > 0 else f'<a class="btn btn-ghost" href="{u}.html">← {p["code"]}</a>'
     nxt = f'<a class="btn" href="{liste_s[i+1]["fichier"]}">Séance {i+2} →</a>' if i + 1 < len(liste_s) else f'<a class="btn" href="{u}.html">{p["code"]} : bilan →</a>'
     attrs = (f' class="villa-seance pole-{u}" data-projet="Villa DUPONT" data-unite="{p["code"]}" data-seance="Séance {s["n"]}" '
-             f'data-titre="{e(s["titre"])}" data-couleur="{COULEUR[u]}" data-enseignant="{e(p["enseignant"])}"')
+             f'data-titre="{e(s["titre"])}" data-couleur="{COULEUR[u]}" data-enseignant="{e(p["enseignant"])}" '
+             f'data-pole-nom="{e(p["nom"])}" data-jour="{e(s["jour"])}"')
     body = f'''
 <section class="hero-band seance-hero hero-{u}" data-date="{s["date"]}">
   <div class="wrap hero-split">
@@ -180,10 +214,7 @@ def page_seance(s):
       <div class="acquis-cols">{acq}</div></section>
     <h2>Déroulé</h2>
     <ol class="parties">{parties}</ol>
-    <section class="synthese">
-      <div class="synthese-head"><h2>Fiche synthèse</h2><button type="button" class="btn btn-ghost" data-pdf-action="synthese">Télécharger la fiche synthèse (PDF)</button></div>
-      <div class="tiles">{tiles}</div>
-    </section>
+    {synth}
   </div>
   <aside class="seance-aside">
     <div class="box box-pdf">
@@ -209,11 +240,12 @@ def page_pole(u):
                     for c, n, inds in p["competences"])
     cards = ""
     for s in ALL[u]:
-        cards += f'''<a class="tl-item seance-card pole-{u}" href="{s["fichier"]}" data-date="{s["date"]}">
+        cards += f'''<a class="tl-item villa-card" href="{s["fichier"]}" data-date="{s["date"]}">
+  <span class="badge-next">Prochaine séance</span>
   <span class="tl-num mono">S{s["n"]}</span>
   <span class="tl-date mono">{e(s["jour"])} · {e(s["duree"])}</span>
   <span class="tl-title">{e(s["titre"])}</span>
-  <span class="small">{e(s["prob"])}</span>
+  <span class="tl-prob">{e(s["prob"])}</span>
 </a>'''
     rec = fiches.tableau(["De", "Quand", "Contenu"], [(tags(a), f'<span class="mono">{e(b)}</span>', e(c)) for a, b, c in p["recoit"]])
     tra = fiches.tableau(["Vers", "Quand", "Contenu"], [(tags(a), f'<span class="mono">{e(b)}</span>', e(c)) for a, b, c in p["transmet"]])
