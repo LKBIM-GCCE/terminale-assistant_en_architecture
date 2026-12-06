@@ -43,7 +43,7 @@ PROJETS = [
      "resume": "Compléter la maquette clos-couvert d'un ERP avec le second œuvre, puis produire les plans du dossier PRO.",
      "image": "assets/img/mdqb-perspective.jpg", "alt": "Perspective de la maison de quartier Bagatelle", "nb": 5},
     {"slug": "villa", "titre": "Villa DUPONT, Quillan", "code": "VILLA",
-     "statut": "En attente", "periode": "Après Noël", "unite": "U21 · U22 · U23",
+     "statut": "À venir", "periode": "04/01 → 05/02/2027", "unite": "U21 · U22 · U23",
      "resume": "Dossier de permis de construire d'une maison individuelle, en trois pôles.",
      "image": "assets/img/villa-permis.jpg", "alt": "Illustration : maison et dossier de permis de construire", "nb": 0},
 ]
@@ -459,7 +459,7 @@ def page_classe():
         on = p["statut"] == "En cours"
         dates = " ".join(s["date"] for s in SEANCES) if p["slug"] == "mdqb" else ""
         prog = (f'<div class="progress" data-dates="{dates}"><span class="progress-bar"></span>'
-                f'<span class="progress-label mono">0 / {p["nb"]} séances</span></div>') if p["nb"] else '<div class="progress is-off"><span class="progress-label">Démarrage après Noël</span></div>'
+                f'<span class="progress-label mono">0 / {p["nb"]} séances</span></div>') if p["nb"] else '<div class="progress is-off"><span class="progress-label">Démarrage le 4 janvier</span></div>'
         cards += f'''<a class="projet-card{" is-on" if on else ""}" href="{p["slug"]}/index.html">
   <span class="projet-img"><img src="{p["image"]}" alt="{e(p["alt"])}" loading="lazy"><span class="statut{" is-on" if on else ""}">{e(p["statut"])}</span></span>
   <span class="projet-body">

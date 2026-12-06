@@ -7,7 +7,7 @@ Les fichiers lourds (plans, CCTP, maquettes) restent sur le Drive.
 |---|---|
 | `index.html` | Accueil de la classe : projets, agenda, règles |
 | `mdqb/` | Projet Maison de quartier Bagatelle (U22) : accueil + séances S1 à S5 |
-| `villa/` | Projet Villa DUPONT (U21, U22, U23) – en attente |
+| `villa/` | Projet Villa DUPONT (U21, U22, U23) – du 4/01 au 5/02/2027 |
 | `assets/` | Style et script communs à toutes les pages |
 | `ressources/` | Petits fichiers à télécharger (trames, fiches) |
 
