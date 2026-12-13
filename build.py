@@ -39,11 +39,11 @@ CLASSE = {
 
 PROJETS = [
     {"slug": "mdqb", "titre": "Maison de quartier Bagatelle", "code": "MDQB",
-     "statut": "En cours", "periode": "13/11 → 18/12/2026", "unite": "U22 · Production BIM",
+     "statut": "En cours", "debut": "2026-11-13", "fin": "2026-12-18", "periode": "13/11 → 18/12/2026", "unite": "U22 · Production BIM",
      "resume": "Compléter la maquette clos-couvert d'un ERP avec le second œuvre, puis produire les plans du dossier PRO.",
      "image": "assets/img/mdqb-perspective.jpg", "alt": "Perspective de la maison de quartier Bagatelle", "nb": 5},
     {"slug": "villa", "titre": "Villa DUPONT, Quillan", "code": "VILLA",
-     "statut": "À venir", "periode": "04/01 → 05/02/2027", "unite": "U21 · U22 · U23",
+     "statut": "À venir", "debut": "2027-01-04", "fin": "2027-02-05", "periode": "04/01 → 05/02/2027", "unite": "U21 · U22 · U23",
      "resume": "Dossier de permis de construire d'une maison individuelle : trois pôles en parallèle, fiches à remplir en ligne et PDF à votre nom.",
      "image": "assets/img/villa-facade-est.jpg", "alt": "Esquisse de la façade Est de la villa", "nb": 15,
      "dates": "2027-01-04 2027-01-07 2027-01-08 2027-01-11 2027-01-14 2027-01-15 2027-01-18 2027-01-21 2027-01-22 2027-01-25 2027-01-28 2027-01-29 2027-02-01 2027-02-04 2027-02-05"},
@@ -515,6 +515,26 @@ def cartouche_mdqb():
   </div>
 </footer>'''
 
+SCRIPT_PROJETS = r'''<script>
+/* Statut des projets et bouton « Projet en cours » calculés à la date du jour */
+document.addEventListener("DOMContentLoaded", function () {
+  var j = new Date(); j.setHours(0, 0, 0, 0);
+  var d = function (x) { var t = x.split("-"); return new Date(+t[0], t[1] - 1, +t[2]); };
+  var cartes = [].slice.call(document.querySelectorAll(".projet-card[data-debut]")), cible = null, prochain = null;
+  cartes.forEach(function (c) {
+    var deb = d(c.dataset.debut), fin = d(c.dataset.fin), st = c.querySelector(".statut");
+    var etat = j < deb ? "À venir" : (j > fin ? "Terminé" : "En cours");
+    st.textContent = etat;
+    c.classList.toggle("is-on", etat === "En cours"); st.classList.toggle("is-on", etat === "En cours");
+    if (etat === "En cours" && !cible) cible = c;
+    if (etat === "À venir" && (!prochain || deb < d(prochain.dataset.debut))) prochain = c;
+  });
+  var dernier = cartes.slice().sort(function (a, z) { return d(z.dataset.fin) - d(a.dataset.fin); })[0];
+  var b = document.getElementById("btn-projet"), c = cible || prochain || dernier;
+  if (b && c) { b.href = c.getAttribute("href"); b.textContent = (cible ? "Projet en cours : " : (prochain ? "Prochain projet : " : "Dernier projet : ")) + c.dataset.nom; }
+});
+</script>'''
+
 # ---------------------------------------------------------------- accueil classe
 def page_classe():
     cards = ""
@@ -523,7 +543,7 @@ def page_classe():
         dates = " ".join(s["date"] for s in SEANCES) if p["slug"] == "mdqb" else p.get("dates", "")
         prog = (f'<div class="progress" data-dates="{dates}"><span class="progress-bar"></span>'
                 f'<span class="progress-label mono">0 / {p["nb"]} séances</span></div>') if p["nb"] else '<div class="progress is-off"><span class="progress-label">Démarrage le 4 janvier</span></div>'
-        cards += f'''<a class="projet-card{" is-on" if on else ""}" href="{p["slug"]}/index.html">
+        cards += f'''<a class="projet-card{" is-on" if on else ""}" href="{p["slug"]}/index.html" data-debut="{p["debut"]}" data-fin="{p["fin"]}" data-nom="{e(p["code"] if p["code"] == "MDQB" else p["code"].capitalize())}">
   <span class="projet-img"><img src="{p["image"]}" alt="{e(p["alt"])}" loading="lazy"><span class="statut{" is-on" if on else ""}">{e(p["statut"])}</span></span>
   <span class="projet-body">
     <span class="projet-num mono">PROJET {i:02d} · {e(p["code"])}</span>
@@ -555,7 +575,7 @@ def page_classe():
       <h1>{e(CLASSE["titre"])}</h1>
       <p class="hero-sub">{e(CLASSE["sous_titre"])}</p>
       <p class="lead">Consignes, séances, fiches à remplir et ressources : tout le travail de la classe est ici. Les fichiers lourds (plans, CCTP, maquettes) sont sur le Drive, accessibles depuis chaque séance.</p>
-      <div class="actions"><a class="btn" href="mdqb/index.html">Projet en cours : MDQB</a><a class="btn btn-ghost" href="#agenda">Voir l'agenda</a></div>
+      <div class="actions"><a class="btn" id="btn-projet" href="mdqb/index.html">Projet en cours : MDQB</a><a class="btn btn-ghost" href="#agenda">Voir l'agenda</a></div>
     </div>
     <figure class="planche">
       <img src="assets/img/mdqb-photo.jpg" alt="La maison de quartier Bagatelle, Toulouse">
@@ -567,6 +587,7 @@ def page_classe():
   <div class="section-head"><span class="section-num mono">01</span><h2>Projets</h2></div>
   <div class="projets">{cards}</div>
 </section>
+{SCRIPT_PROJETS}
 <section class="wrap section" id="agenda">
   <div class="section-head"><span class="section-num mono">02</span><h2>Agenda U22</h2></div>
   <p class="section-lead">La prochaine séance est signalée, les séances passées sont atténuées.</p>

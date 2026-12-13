@@ -28,7 +28,7 @@
       <h1>Terminale TEB-AA</h1>
       <p class="hero-sub">Bac Pro Technicien d&#x27;études du bâtiment · option B Assistant en architecture</p>
       <p class="lead">Consignes, séances, fiches à remplir et ressources : tout le travail de la classe est ici. Les fichiers lourds (plans, CCTP, maquettes) sont sur le Drive, accessibles depuis chaque séance.</p>
-      <div class="actions"><a class="btn" href="mdqb/index.html">Projet en cours : MDQB</a><a class="btn btn-ghost" href="#agenda">Voir l'agenda</a></div>
+      <div class="actions"><a class="btn" id="btn-projet" href="mdqb/index.html">Projet en cours : MDQB</a><a class="btn btn-ghost" href="#agenda">Voir l'agenda</a></div>
     </div>
     <figure class="planche">
       <img src="assets/img/mdqb-photo.jpg" alt="La maison de quartier Bagatelle, Toulouse">
@@ -38,7 +38,7 @@
 </section>
 <section class="wrap section">
   <div class="section-head"><span class="section-num mono">01</span><h2>Projets</h2></div>
-  <div class="projets"><a class="projet-card is-on" href="mdqb/index.html">
+  <div class="projets"><a class="projet-card is-on" href="mdqb/index.html" data-debut="2026-11-13" data-fin="2026-12-18" data-nom="MDQB">
   <span class="projet-img"><img src="assets/img/mdqb-perspective.jpg" alt="Perspective de la maison de quartier Bagatelle" loading="lazy"><span class="statut is-on">En cours</span></span>
   <span class="projet-body">
     <span class="projet-num mono">PROJET 01 · MDQB</span>
@@ -48,7 +48,7 @@
     <div class="progress" data-dates="2026-11-13 2026-11-20 2026-11-27 2026-12-11 2026-12-18"><span class="progress-bar"></span><span class="progress-label mono">0 / 5 séances</span></div>
     <span class="btn projet-cta">Ouvrir le projet →</span>
   </span>
-</a><a class="projet-card" href="villa/index.html">
+</a><a class="projet-card" href="villa/index.html" data-debut="2027-01-04" data-fin="2027-02-05" data-nom="Villa">
   <span class="projet-img"><img src="assets/img/villa-facade-est.jpg" alt="Esquisse de la façade Est de la villa" loading="lazy"><span class="statut">À venir</span></span>
   <span class="projet-body">
     <span class="projet-num mono">PROJET 02 · VILLA</span>
@@ -60,6 +60,25 @@
   </span>
 </a></div>
 </section>
+<script>
+/* Statut des projets et bouton « Projet en cours » calculés à la date du jour */
+document.addEventListener("DOMContentLoaded", function () {
+  var j = new Date(); j.setHours(0, 0, 0, 0);
+  var d = function (x) { var t = x.split("-"); return new Date(+t[0], t[1] - 1, +t[2]); };
+  var cartes = [].slice.call(document.querySelectorAll(".projet-card[data-debut]")), cible = null, prochain = null;
+  cartes.forEach(function (c) {
+    var deb = d(c.dataset.debut), fin = d(c.dataset.fin), st = c.querySelector(".statut");
+    var etat = j < deb ? "À venir" : (j > fin ? "Terminé" : "En cours");
+    st.textContent = etat;
+    c.classList.toggle("is-on", etat === "En cours"); st.classList.toggle("is-on", etat === "En cours");
+    if (etat === "En cours" && !cible) cible = c;
+    if (etat === "À venir" && (!prochain || deb < d(prochain.dataset.debut))) prochain = c;
+  });
+  var dernier = cartes.slice().sort(function (a, z) { return d(z.dataset.fin) - d(a.dataset.fin); })[0];
+  var b = document.getElementById("btn-projet"), c = cible || prochain || dernier;
+  if (b && c) { b.href = c.getAttribute("href"); b.textContent = (cible ? "Projet en cours : " : (prochain ? "Prochain projet : " : "Dernier projet : ")) + c.dataset.nom; }
+});
+</script>
 <section class="wrap section" id="agenda">
   <div class="section-head"><span class="section-num mono">02</span><h2>Agenda U22</h2></div>
   <p class="section-lead">La prochaine séance est signalée, les séances passées sont atténuées.</p>
