@@ -113,6 +113,10 @@ def bloc_acquis(n, pid):
             f'<p class="acquis-aide">C\'est ce qui sera vérifié. Cochez chaque ligne quand vous en êtes capable ; la fiche synthèse reprend ces acquis.</p>'
             f'<div class="acquis-cols">{col("S", "Savoirs")}{col("F", "Savoir-faire")}</div></section>')
 
+def drive_items(pairs):
+    """Liste de ressources Drive : les liens pas encore renseignés ne sont pas affichés."""
+    return "".join(f"<li>{drive(k, l)}</li>" for k, l in pairs if DRIVE.get(k, "x"))
+
 def drive(key, label):
     url = DRIVE.get(key, "")
     if url:
@@ -533,6 +537,16 @@ def page_classe():
     agenda = "".join(
         f'<li data-date="{s["date"]}"><a href="mdqb/s{s["n"]}.html"><span class="ag-num mono">S{s["n"]}</span><span class="ag-date mono">{e(s["jour"])} · {e(s["duree"])}</span>'
         f'<span class="ag-title">{e(s["titre"])}<small>MDQB · {e(s["type"])}</small></span><span class="badge-next">Prochaine</span></a></li>' for s in SEANCES)
+    # séances U22 du projet Villa (même agenda U22)
+    import importlib.util as _iu, sys as _sys
+    _sys.path.insert(0, os.path.join(ROOT, "villa"))
+    _sp = _iu.spec_from_file_location("villa_u22", os.path.join(ROOT, "villa", "seances_u22.py"))
+    _vu = _iu.module_from_spec(_sp); _sp.loader.exec_module(_vu)
+    for _f in ("s1", "s2", "s3", "s4", "s5"):
+        v = getattr(_vu, _f)()
+        agenda += (f'<li data-date="{v["date"]}"><a href="villa/u22-s{v["n"]}.html"><span class="ag-num mono">S{v["n"]}</span>'
+                   f'<span class="ag-date mono">{e(v["jour"])} · {e(v["duree"])}</span>'
+                   f'<span class="ag-title">{e(v["titre"])}<small>Villa · U22</small></span><span class="badge-next">Prochaine</span></a></li>')
     body = f'''
 <section class="hero-band">
   <div class="wrap hero-split">
@@ -605,7 +619,7 @@ def page_mdqb():
         f'<div class="comp"><p class="comp-code mono">{c}</p><h3>{e(n)}</h3>{ul([e(i) for i in inds], "checks")}</div>'
         for c, n, inds in COMPETENCES)
     nom = "".join(f'<div><dt>{e(a)}</dt><dd class="mono">{e(b)}</dd></div>' for a, b in NOMMAGE)
-    res = "".join(f"<li>{drive(k, l)}</li>" for k, l in [
+    res = drive_items([
         ("mdqb_dossier", "Dossier Drive du projet"), ("mdqb_plans", "Plans PDF"), ("mdqb_dwg", "Fonds de plan DWG"),
         ("mdqb_cctp", "CCTP"), ("mdqb_maquette", "Maquette clos-couvert"), ("mdqb_depot", "Dépôt des livrables")])
     res += '<li><a class="res-link" href="syntheses/LKBIM-MDQB-SEQ01-SYNTHESE-A3.pdf" target="_blank" rel="noopener">Synthèse A3 de la séquence (PDF)</a></li>'
@@ -678,7 +692,7 @@ def page_seance(s):
   <div class="partie-head"><span class="partie-duree mono">{e(duree)}</span><h3>{e(titre)}</h3></div>
   <div class="partie-body">{c}</div>
 </li>'''
-    donne = "".join(f"<li>{drive(k, l)}</li>" for k, l in s["donne"])
+    donne = drive_items(s["donne"])
     grille = grille_competences(s["n"], pid)
     prev_link = f'<a class="btn btn-ghost" href="s{s["n"]-1}.html">← S{s["n"]-1}</a>' if s["n"] > 1 else '<a class="btn btn-ghost" href="index.html">← Projet</a>'
     next_link = f'<a class="btn" href="s{s["n"]+1}.html">S{s["n"]+1} →</a>' if s["n"] < len(SEANCES) else ""
