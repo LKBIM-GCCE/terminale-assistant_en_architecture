@@ -24,7 +24,8 @@ def s1():
             ("20 min", "Ouvrir le gabarit et paramétrer",
              ol(["Ouvrez le gabarit <span class=\"mono\">TEBAA_Villa.rte</span> fourni et enregistrez le projet sous <span class=\"mono\">TEBAA_NOM_Prenom_Villa.rvt</span> dans <span class=\"mono\">02_Maquette</span> (3 sauvegardes maximum).",
                  "Gérer › Informations sur le projet : vérifiez le client, l'adresse, le nom du bâtiment ; complétez <b>Auteur</b> avec votre nom.",
-                 "Vérifiez les unités (UN) : longueurs en cm, surfaces en m², pente en %."])),
+                 "Vérifiez les unités (UN) : longueurs en cm, surfaces en m², pente en %."])
+             + methode_memo("01", MEMO)),
             ("50 min", "Fond de plan, niveaux et quadrillage",
              ol(["Vue RDC FINI : Insérer › <b>Lier</b> un fichier DAO › <span class=\"mono\">VILLA_Esquisse_RDC.dwg</span> (vue actuelle uniquement, mètre, origine à origine).",
                  "Épinglez le lien (PN). Mesurez une cote connue pour contrôler l'échelle.",

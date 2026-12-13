@@ -4,6 +4,11 @@ Chaque entrée : numéro → (titre de la méthode, fichier du mémo, titre du m
 from html import escape as _e
 
 METHODES = {
+ "01": ("Naviguer dans une maquette Revit", "01-naviguer.html", "Naviguer dans une maquette Revit",
+        ["Arborescence du projet : double-clic sur un plan, une coupe ou la vue {3D} pour l'ouvrir.",
+         "Molette : zoomer · molette enfoncée : déplacer · double-clic molette : tout afficher.",
+         "En 3D : Maj + molette enfoncée ou ViewCube pour tourner autour.",
+         "Cliquer un élément : sa catégorie et son type s'affichent dans Propriétés ; les lunettes l'isolent temporairement."]),
  "02": ("Lier et caler un DWG", "02-importer-dwg.html", "Importer un fichier DWG",
         ["Insérer › Lier CAO : couleurs noir et blanc, unités mètres, positionnement manuel.",
          "Déplacer le lien en accrochant un point connu (axe de poteau).",

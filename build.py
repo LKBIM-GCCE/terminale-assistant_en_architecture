@@ -136,6 +136,9 @@ def checklist(page_id, items):
 # Mémos Revit (fichiers HTML autonomes dans memos-revit/, ajoutés au fil des besoins)
 # ---------------------------------------------------------------------
 MEMOS = [
+    {"num": "01", "fichier": "01-naviguer.html", "titre": "Naviguer dans une maquette Revit",
+     "sous": "Ouvrir les vues, se déplacer et identifier un élément", "chemin": ["Arborescence du projet", "Vues"],
+     "seances": [("MDQB S1", "mdqb/s1.html"), ("Villa U22 S1", "villa/u22-s1.html")]},
     {"num": "02", "fichier": "02-importer-dwg.html", "titre": "Importer un fichier DWG",
      "sous": "Mettre un plan AutoCAD en fond de plan dans Revit", "chemin": ["Insérer", "Importer", "Importer CAO"],
      "seances": [("MDQB S2", "mdqb/s2.html"), ("Villa U22 S1", "villa/u22-s1.html")]},
@@ -312,6 +315,7 @@ SEANCES = [
       + "{M_ERP}"),
      ("45 min", "B · Ce que contient la maquette",
       "<p>Ouvrez la maquette clos-couvert dans Revit. Parcourez le plan du RDC, une coupe et la vue 3D. Pour chaque élément, indiquez s'il est modélisé.</p>"
+      + methode_memo("01") +
       '<figure class="fig"><img src="../assets/img/mdqb-3d-clos-couvert.png" alt="Vue 3D Revit de la maquette clos-couvert" loading="lazy"><figcaption>La maquette fournie : vue 3D du clos-couvert</figcaption></figure>'
       "{MATRICE}"),
      ("60 min", "C · Croquis à main levée des niveaux",
