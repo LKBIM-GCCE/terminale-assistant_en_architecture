@@ -130,6 +130,7 @@ def s3():
              ol(["Dupliquez la vue Site avec détails, renommez-la <b>PC02 – PLAN DE MASSE</b>, échelle 1/200.",
                  "Ajoutez les annotations de la liste ci-dessous.",
                  "Finalisez la vue <b>PLAN RDC</b> : cotations extérieures et intérieures, étiquettes de pièces (nom et surface)."])
+             + f'<p class="memo-in"><a class="memo-link" href="{MEMO}07-coter-etiqueter.html" target="_blank" rel="noopener"><span class="memo-link-num mono">MÉMO 07</span> ▶ Coter et étiqueter un plan</a></p>'
              + fiche("C · Contenu du plan de masse",
                      coches("", ["Cotes des limites et des reculs", "Cotes de niveau TN, RdC, faîtage", "Flèche Nord et échelle graphique", "Accès, stationnement, clôture, portail",
                                  "Raccordements eau potable, eaux usées, eaux pluviales, électricité (légende)", "Dispositif de gestion des eaux pluviales",
@@ -176,6 +177,8 @@ def s4():
              ol(["Une feuille A3 par pièce : PC01, PC02, PC03, PC05, plus la justification de surface.",
                  "Révision : indice A – Dépôt PC.",
                  "Exportez un PDF par feuille, nommé <span class=\"mono\">NOM_Prenom_PC02_Plan-de-masse.pdf</span>."])
+             + f'<p class="memo-in"><a class="memo-link" href="{MEMO}06-feuille-a3.html" target="_blank" rel="noopener"><span class="memo-link-num mono">MÉMO 06</span> ▶ Mettre en page une feuille A3</a></p>'
+             + f'<p class="memo-in"><a class="memo-link" href="{MEMO}09-export-pdf.html" target="_blank" rel="noopener"><span class="memo-link-num mono">MÉMO 09</span> ▶ Exporter un plan en PDF</a></p>'
              + fiche("B · Contrôle des feuilles",
                      grille("", ["Feuille", "Échelle", "Titre et n°", "Nord / cartouche", "PDF exporté"],
                             ["PC01 · Plan de situation", "PC02 · Plan de masse", "PC03 · Coupe sur terrain", "PC05 · Façades et toiture", "Justification de la surface de plancher"],
@@ -226,7 +229,8 @@ def s5():
                      coches("Auto-contrôle", ["Échelle 1/5 respectée", "Tous les matériaux désignés", "Hachures conventionnelles", "Continuité de l'isolation traitée",
                                               "Seuil sans ressaut, écoulement de l'eau vers l'extérieur"]))),
             ("50 min", "Rendu du dossier",
-             fiche("D · Rendu final",
+             f'<p class="memo-in"><a class="memo-link" href="{MEMO}08-export-ifc.html" target="_blank" rel="noopener"><span class="memo-link-num mono">MÉMO 08</span> ▶ Exporter la maquette au format IFC</a></p>'
+             + fiche("D · Rendu final",
                    coches("", ["Maquette TEBAA_NOM_Prenom_Villa.rvt", "Export .ifc", "PC01 · Plan de situation", "PC02 · Plan de masse", "PC03 · Coupe",
                                "PC05 · Façades et toiture", "PC06 · Insertion", "Justification de la surface de plancher", "Détail à main levée (scan ou photo)",
                                "Tous les fichiers nommés et déposés dans 03_Livrables/U22"]))),
