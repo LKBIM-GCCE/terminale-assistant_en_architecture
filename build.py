@@ -99,6 +99,7 @@ ARBO = """NOM_Prenom_MDQB/
 # Les blocs interactifs : FORM_IDENTITE, MATRICE_MAQUETTE, TABLE_TYPES (définis plus bas)
 
 from acquis_mdqb import ACQUIS
+from memos_methodes import methode_memo
 
 def md(t):
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", e(t))
@@ -372,11 +373,11 @@ SEANCES = [
       ul(["Modélisez doublages et cloisons sur le fond DWG, ligne de justification adaptée (nu fini).",
           "Choisissez le type selon le local : coupe-feu ½ h, 1 h, 2 h, cloison des sanitaires, supports de cloisons mobiles.",
           "Réglez les hauteurs prescrites : sous plancher, sous faux plafond, ou faux plafond + 10 cm.",
-          "Attachez les cloisons au niveau supérieur quand c'est demandé."]) + f'<p class="memo-in">{lien_memo("04")}</p>'),
+          "Attachez les cloisons au niveau supérieur quand c'est demandé."]) + methode_memo("04")),
      ("75 min", "B · Portes et châssis",
       ul(["Insérez les portes coupe-feu, les portes à âme pleine et les châssis fixes (dimensions suivant plan).",
           "Vérifiez les largeurs de passage (accessibilité ERP).",
-          "Renseignez le paramètre Lot CCTP."]) + f'<p class="memo-in">{lien_memo("05")}</p>'),
+          "Renseignez le paramètre Lot CCTP."]) + methode_memo("05")),
      ("30 min", "C · Contrôle", ul(["Superposez la maquette et le DWG : aucun écart visible.", "Vérifiez une coupe par local technique."])),
    ],
    "livrables": ["Maquette indice B : cloisonnement et menuiseries intérieures"],
@@ -417,10 +418,10 @@ SEANCES = [
      ("75 min", "A · Plans du dossier PRO",
       ul(["<b>Plan plâtrerie n°5</b> : cloisonnement coté, légende des types de cloisons et doublages.",
           "<b>Plan plafond n°6</b> : repérage couleur des types de faux plafond et des HSFP, légende.",
-          "Vue 3D plongeante du second œuvre."]) + f'<p class="memo-in">{lien_memo("07")}</p>'),
+          "Vue 3D plongeante du second œuvre."]) + methode_memo("07")),
      ("45 min", "B · Mise en page et exports",
       ul(["Feuilles A3 avec cartouche complété, échelles adaptées.",
-          "Exports PDF, IFC et RVT au bon nom dans <span class=\"mono\">03_Livrables/S5_Rendu</span>."]) + f'<p class="memo-in">{lien_memo("06")} {lien_memo("09")} {lien_memo("08")}</p>'),
+          "Exports PDF, IFC et RVT au bon nom dans <span class=\"mono\">03_Livrables/S5_Rendu</span>."]) + methode_memo("06") + methode_memo("09") + methode_memo("08")),
      ("60 min", "C · Détail à main levée",
       "<p>Au 1/10, sur papier : jonction entre une cloison coupe-feu et le faux plafond. Désignez tous les matériaux et cotez les couches.</p>"),
    ],
@@ -447,12 +448,8 @@ METHODES = {
   "M_CLOISON": methode("Calculer l'épaisseur d'une cloison",
       "<p>Épaisseur = ossature + plaques des deux faces. Exemple : Placostil 72/48 = rail de 48 mm + 1 BA13 par face → 48 + 2 × 12,5 ≈ 72 mm. "
       "Si l'épaisseur annoncée ne correspond pas à la composition décrite, notez-le : c'est une incohérence à signaler.</p>"),
-  "M_DWG": methode("Lier et caler un DWG",
-      ul(["Insérer › Lier CAO : couleurs noir et blanc, unités mètres, positionnement manuel.", "Déplacer le lien en accrochant un point connu (axe de poteau).",
-          "Vérifier un deuxième point pour contrôler l'orientation.", "Modifier › Épingler pour éviter tout déplacement."]), memo="02"),
-  "M_TYPES": methode("Créer un type de mur composé",
-      ul(["Sélectionner un mur › Modifier le type › Dupliquer › nommer avec le code du tableau.", "Structure › Modifier : ajouter les couches, affecter le matériau et l'épaisseur.",
-          "Placer l'ossature en noyau, les plaques en finition.", "Contrôler l'épaisseur totale affichée."]), memo="03"),
+  "M_DWG": methode_memo("02"),
+  "M_TYPES": methode_memo("03"),
 }
 
 # =====================================================================

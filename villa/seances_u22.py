@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 """U22 – Production BIM (M. Lormeau, vendredi 4 h / 3 h)."""
 from fiches import *
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from memos_methodes import methode_memo
 
 R = "ressources/"
 MEMO = "../memos-revit/"
@@ -27,15 +30,15 @@ def s1():
                  "Épinglez le lien (PN). Mesurez une cote connue pour contrôler l'échelle.",
                  "En élévation, contrôlez les niveaux du gabarit : EGOUT, PLAFOND, RDC FINI, TN, SOUBASSEMENT.",
                  "Tracez le quadrillage A à E et 1 à 6 sur les axes de l'esquisse, puis épinglez-le."])
-             + f'<p class="memo-in"><a class="memo-link" href="{MEMO}02-importer-dwg.html" target="_blank" rel="noopener"><span class="memo-link-num mono">MÉMO 02</span> ▶ Importer un fichier DWG</a></p>'),
+             + methode_memo("02", MEMO)),
             ("100 min", "Murs, cloisons et plancher bas",
              ol(["Murs du logement : type <span class=\"mono\">EXT_ITE15_Brique20_Doublage48_BA13</span>, hauteur EGOUT, justification <b>nu de finition extérieur</b>, tracé dans le sens horaire.",
                  "Murs du garage : <span class=\"mono\">EXT_Garage_ITE15_Brique20</span> ; mur garage / logement : <span class=\"mono\">INT_Brique20_Doublage48_BA13</span>, doublage côté logement.",
                  "Cloisons <span class=\"mono\">INT_Cloison_72-48</span> jusqu'au PLAFOND ; cloisons hydrofuges <span class=\"mono\">98-48_Hydro</span> autour de la SDB, de la SDE et du WC.",
                  "Plancher bas du logement (dessus à ±0,00) et dalle brute du garage (dessus à -0,14 m).",
                  "Vérifiez en 3D et dans une coupe."])
-             + f'<p class="memo-in"><a class="memo-link" href="{MEMO}03-creer-type-mur.html" target="_blank" rel="noopener"><span class="memo-link-num mono">MÉMO 03</span> ▶ Créer un type de mur</a></p>'
-             + f'<p class="memo-in"><a class="memo-link" href="{MEMO}04-mur-entre-niveaux.html" target="_blank" rel="noopener"><span class="memo-link-num mono">MÉMO 04</span> ▶ Modéliser un mur entre deux niveaux</a></p>'
+             + methode_memo("03", MEMO)
+             + methode_memo("04", MEMO)
              + methode("Pourquoi l'épaisseur des murs compte", "<p>La surface de plancher se mesure au nu intérieur des murs extérieurs. Avec des murs de 43,1 cm, elle est d'environ 147 m². Avec des murs plus fins, elle dépasserait 150 m² : l'architecte deviendrait obligatoire. Respectez exactement les types du gabarit.</p>")),
             ("50 min", "Relevé de contrôle de la maquette",
              "<p>Mesurez dans Revit et comparez aux valeurs attendues. Corrigez tout écart avant de partir.</p>"
@@ -80,7 +83,7 @@ def s2():
                  "Renseignez la <b>Marque</b> de chaque type : F01, F02… pour les fenêtres, P01… pour les portes. Étiquetez-les en plan.",
                  "Placez les équipements sanitaires et la cuisine en respectant les dégagements.",
                  "Ouvrez les nomenclatures de portes et de fenêtres du gabarit et vérifiez-les."])
-             + f'<p class="memo-in"><a class="memo-link" href="{MEMO}05-placer-porte.html" target="_blank" rel="noopener"><span class="memo-link-num mono">MÉMO 05</span> ▶ Placer une porte dans une cloison</a></p>'),
+             + methode_memo("05", MEMO)),
             ("40 min", "Contrôle de la maquette",
              fiche("B · Contrôle – maquette indice B",
                    champs(("Nombre de fenêtres et baies",), ("Nombre de portes",), ("Surface totale des baies (m²)",)),
@@ -130,7 +133,7 @@ def s3():
              ol(["Dupliquez la vue Site avec détails, renommez-la <b>PC02 – PLAN DE MASSE</b>, échelle 1/200.",
                  "Ajoutez les annotations de la liste ci-dessous.",
                  "Finalisez la vue <b>PLAN RDC</b> : cotations extérieures et intérieures, étiquettes de pièces (nom et surface)."])
-             + f'<p class="memo-in"><a class="memo-link" href="{MEMO}07-coter-etiqueter.html" target="_blank" rel="noopener"><span class="memo-link-num mono">MÉMO 07</span> ▶ Coter et étiqueter un plan</a></p>'
+             + methode_memo("07", MEMO)
              + fiche("C · Contenu du plan de masse",
                      coches("", ["Cotes des limites et des reculs", "Cotes de niveau TN, RdC, faîtage", "Flèche Nord et échelle graphique", "Accès, stationnement, clôture, portail",
                                  "Raccordements eau potable, eaux usées, eaux pluviales, électricité (légende)", "Dispositif de gestion des eaux pluviales",
@@ -177,8 +180,8 @@ def s4():
              ol(["Une feuille A3 par pièce : PC01, PC02, PC03, PC05, plus la justification de surface.",
                  "Révision : indice A – Dépôt PC.",
                  "Exportez un PDF par feuille, nommé <span class=\"mono\">NOM_Prenom_PC02_Plan-de-masse.pdf</span>."])
-             + f'<p class="memo-in"><a class="memo-link" href="{MEMO}06-feuille-a3.html" target="_blank" rel="noopener"><span class="memo-link-num mono">MÉMO 06</span> ▶ Mettre en page une feuille A3</a></p>'
-             + f'<p class="memo-in"><a class="memo-link" href="{MEMO}09-export-pdf.html" target="_blank" rel="noopener"><span class="memo-link-num mono">MÉMO 09</span> ▶ Exporter un plan en PDF</a></p>'
+             + methode_memo("06", MEMO)
+             + methode_memo("09", MEMO)
              + fiche("B · Contrôle des feuilles",
                      grille("", ["Feuille", "Échelle", "Titre et n°", "Nord / cartouche", "PDF exporté"],
                             ["PC01 · Plan de situation", "PC02 · Plan de masse", "PC03 · Coupe sur terrain", "PC05 · Façades et toiture", "Justification de la surface de plancher"],
@@ -229,7 +232,7 @@ def s5():
                      coches("Auto-contrôle", ["Échelle 1/5 respectée", "Tous les matériaux désignés", "Hachures conventionnelles", "Continuité de l'isolation traitée",
                                               "Seuil sans ressaut, écoulement de l'eau vers l'extérieur"]))),
             ("50 min", "Rendu du dossier",
-             f'<p class="memo-in"><a class="memo-link" href="{MEMO}08-export-ifc.html" target="_blank" rel="noopener"><span class="memo-link-num mono">MÉMO 08</span> ▶ Exporter la maquette au format IFC</a></p>'
+             methode_memo("08", MEMO)
              + fiche("D · Rendu final",
                    coches("", ["Maquette TEBAA_NOM_Prenom_Villa.rvt", "Export .ifc", "PC01 · Plan de situation", "PC02 · Plan de masse", "PC03 · Coupe",
                                "PC05 · Façades et toiture", "PC06 · Insertion", "Justification de la surface de plancher", "Détail à main levée (scan ou photo)",
