@@ -145,6 +145,59 @@ def lien_memo(num, depth=1):
     return (f'<a class="memo-link" href="{"../" * depth}memos-revit/{m["fichier"]}" target="_blank" rel="noopener">'
             f'<span class="memo-link-num mono">MÉMO {m["num"]}</span> ▶ {e(m["titre"])}</a>')
 
+# ---------------------------------------------------------------------
+# Grilles d'évaluation par compétences (sans note visible), une par séance
+# ---------------------------------------------------------------------
+COMP_LIB = {"C2.3": "Proposer une solution à un problème identifié",
+            "C3.4": "Traduire graphiquement une solution technique et architecturale"}
+NIVEAUX = [("Aucune maîtrise", "< 25 %"), ("Peu de maîtrise", "< 50 %"), ("Maîtrise partielle", "< 75 %"), ("Maîtrise totale", "> 75 %")]
+GRILLES = {
+ 1: [("C2.3", "La fiche d'identité est complète et chaque réponse est justifiée par sa source (plan, CCTP)"),
+     ("C2.3", "Le croquis du plan et de la coupe est lisible, coté depuis le sol fini, avec les lots repérés en couleur"),
+     ("C2.3", "Chaque article de CCTP est traduit en type : code, composition, épaisseur totale")],
+ 2: [("C3.4", "La maquette est enregistrée au bon nom et les vues de travail sont organisées"),
+     ("C3.4", "Le DWG est lié, calé sur deux points et épinglé"),
+     ("C3.4", "Les types de murs, sols et plafonds sont conformes au tableau des types ; le paramètre « Lot CCTP » est renseigné")],
+ 3: [("C2.3", "La cloison et la porte choisies sont adaptées au local (coupe-feu, sanitaires, local technique) et justifiées"),
+     ("C3.4", "Les cloisons sont modélisées au nu fini et à la hauteur prescrite"),
+     ("C3.4", "Les portes et châssis sont insérés, leur lot est renseigné, les largeurs de passage ERP sont respectées"),
+     ("C3.4", "La maquette est contrôlée par superposition au DWG et en coupe")],
+ 4: [("C3.4", "Les sols et les faux plafonds sont modélisés par local, à la bonne HSFP"),
+     ("C3.4", "Les pièces sont créées, nommées comme sur le plan et étiquetées avec leur surface"),
+     ("C3.4", "La nomenclature des finitions est créée et exportée vers Excel"),
+     ("C3.4", "Les écarts de surface supérieurs à 0,5 m² sont justifiés")],
+ 5: [("C2.3", "Les types de parois et de plafonds sont conformes au CCTP"),
+     ("C2.3", "Les choix coupe-feu et acoustiques sont cohérents avec les locaux"),
+     ("C2.3", "Les incohérences du dossier sont relevées et une solution est proposée"),
+     ("C3.4", "La maquette du second œuvre est complète et juste ; les pièces et surfaces sont conformes"),
+     ("C3.4", "Le plan plâtrerie n°5 et le plan plafond n°6 sont cotés, repérés et légendés"),
+     ("C3.4", "Les feuilles A3 sont mises en page (cartouche, échelle, indice, Nord) et exportées au bon nom"),
+     ("C3.4", "Le détail à main levée au 1/10 est juste : matériaux désignés, couches cotées")],
+}
+
+def grille_competences(n, pid):
+    lignes = GRILLES.get(n)
+    if not lignes:
+        return ""
+    head = "".join(f'<th scope="col" class="c niv">{e(t)}<span>{e(p)}</span></th>' for t, p in NIVEAUX)
+    rows, prev = "", None
+    for i, (c, ind) in enumerate(lignes):
+        suite = c == prev
+        comp = (f'<th scope="row" class="comp{" suite" if suite else ""}"><span class="mono">{c}</span>'
+                f'{"" if suite else " " + e(COMP_LIB[c])}</th>')
+        prev = c
+        cases = "".join(f'<td class="c"><input type="radio" name="{pid}-gr{i}" value="{k}" data-store="{pid}-gr-{i}" '
+                        f'aria-label="{e(ind)} : {e(t)}"></td>' for k, (t, _) in enumerate(NIVEAUX))
+        rows += f'<tr>{comp}<td>{e(ind)}</td>{cases}</tr>'
+    return f'''<section class="wrap section grille-comp">
+  <h2>Grille d'évaluation par compétences</h2>
+  <p class="section-lead">Positionnement sur chaque indicateur, sans note : l'élève s'auto-évalue, l'enseignant valide.</p>
+  <div class="table-fit"><table class="data grille-c">
+    <colgroup><col class="g-comp"><col class="g-ind"><col class="g-niv"><col class="g-niv"><col class="g-niv"><col class="g-niv"></colgroup>
+    <thead><tr><th scope="col">Compétence</th><th scope="col">Indicateur de réussite</th>{head}</tr></thead>
+    <tbody>{rows}</tbody></table></div>
+</section>'''
+
 def methode(titre, contenu, memo=None):
     lien = f'<p class="memo-in">{lien_memo(memo)}</p>' if memo else ""
     return f'<details class="methode"><summary>Méthode · {e(titre)}</summary><div>{lien}{contenu}</div></details>'
@@ -355,17 +408,7 @@ SEANCES = [
    ],
    "livrables": ["Plan plâtrerie n°5 et plan plafond n°6 (PDF A3)", "Maquette .rvt et .ifc", "Détail au 1/10"],
    "check": ["Plans cotés et légendés", "Cartouche complet", "Exports PDF, IFC, RVT nommés", "Détail désigné et coté"],
-   "grille": [
-     ("C2.3", "Types de parois et de plafonds conformes au CCTP", 2),
-     ("C2.3", "Choix coupe-feu et acoustiques cohérents avec les locaux", 2),
-     ("C2.3", "Incohérences du dossier relevées, solution proposée", 2),
-     ("C3.4", "Maquette du second œuvre complète et juste", 4),
-     ("C3.4", "Pièces nommées, surfaces conformes", 2),
-     ("C3.4", "Plan plâtrerie n°5 coté et légendé", 2),
-     ("C3.4", "Plan plafond n°6 repéré et légendé", 2),
-     ("C3.4", "Mise en page, cartouche, exports nommés", 2),
-     ("C3.4", "Détail à main levée au 1/10", 2),
-   ]},
+   },
 ]
 
 METHODES = {
@@ -621,15 +664,7 @@ def page_seance(s):
   <div class="partie-body">{c}</div>
 </li>'''
     donne = "".join(f"<li>{drive(k, l)}</li>" for k, l in s["donne"])
-    grille = ""
-    if s.get("grille"):
-        rows = "".join(f'<tr><td class="mono">{c}</td><td>{e(cr)}</td><td class="mono c">{p}</td></tr>' for c, cr, p in s["grille"])
-        total = sum(p for _, _, p in s["grille"])
-        grille = f'''<section class="wrap section">
-  <h2>Grille d'évaluation</h2>
-  <div class="table-scroll"><table class="data"><thead><tr><th scope="col">Compétence</th><th scope="col">Critère</th><th scope="col">Points</th></tr></thead>
-  <tbody>{rows}<tr class="total"><td></td><th scope="row">Total</th><td class="mono c">{total}</td></tr></tbody></table></div>
-</section>'''
+    grille = grille_competences(s["n"], pid)
     prev_link = f'<a class="btn btn-ghost" href="s{s["n"]-1}.html">← S{s["n"]-1}</a>' if s["n"] > 1 else '<a class="btn btn-ghost" href="index.html">← Projet</a>'
     next_link = f'<a class="btn" href="s{s["n"]+1}.html">S{s["n"]+1} →</a>' if s["n"] < len(SEANCES) else ""
     body = f'''

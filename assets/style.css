@@ -623,3 +623,19 @@ body[class*="pole-"] .problematique { border-left-color: var(--accent); }
 .syn-table tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--tint, var(--u22-tint)) 45%, var(--sheet)); }
 .syn-box { background: var(--tint, var(--u22-tint)); border-left: 4px solid var(--accent); padding: 0.6rem 0.85rem; display: grid; gap: 0.2rem; }
 .syn-box-t { font-weight: 700; color: var(--accent); }
+
+/* ---- Grille d'évaluation par compétences (sans note) ---- */
+table.grille-c { table-layout: fixed; width: 100%; }
+table.grille-c col.g-comp { width: 20%; } table.grille-c col.g-ind { width: 40%; } table.grille-c col.g-niv { width: 10%; }
+table.grille-c th, table.grille-c td { white-space: normal; overflow-wrap: anywhere; vertical-align: middle; }
+table.grille-c th.niv { font-size: .78rem; line-height: 1.2; }
+table.grille-c th.niv span { display: block; font-weight: 400; opacity: .75; margin-top: .15rem; }
+table.grille-c th.comp { text-align: left; font-weight: 600; background: var(--paper, #f7f5ef); }
+table.grille-c th.comp .mono { display: block; color: var(--accent); }
+table.grille-c input[type=radio] { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+@media print { .grille-comp { break-inside: avoid; } table.grille-c th.niv { font-size: 8pt; } }
+table.grille-c thead th { text-transform: none; letter-spacing: 0; font-size: .82rem; }
+table.grille-c th.comp.suite { border-top: 0; color: var(--ink-soft, #5F6B7A); }
+table.grille-c th.comp.suite .mono { opacity: .55; }
+table.grille-c tr:has(+ tr th.comp.suite) th.comp { border-bottom: 0; }
+@media print { .grille-comp { break-inside: auto; } table.grille-c tr { break-inside: avoid; } }
