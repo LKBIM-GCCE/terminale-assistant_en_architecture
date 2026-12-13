@@ -26,7 +26,7 @@ DRIVE = {
     "mdqb_dwg": "https://drive.google.com/drive/folders/1UXOqW2vhD6NeYxaaRi0MgC9dU_xTkAI4?usp=sharing",           # DWG : MDQB-RDC 1-50, MDQB-COUPE A-A
     "mdqb_cctp": "https://drive.google.com/drive/folders/1TS-9cxZoPV3If0CxvfkYHG1uH3xUf70Y?usp=drive_link",          # CCTP lots 03, 06, 07, 08
     "mdqb_maquette": "https://drive.google.com/drive/folders/1VJixy9ycNWsSFWpldeWZAxLlIw09SQsr?usp=drive_link",      # maquette clos-couvert .rvt + .ifc
-    "mdqb_depot": "",         # dossier de dépôt des livrables élèves
+    "mdqb_depot": "https://drive.google.com/drive/folders/17vgysIBmHUOe19bt6wQwBU5UmCSaGpYS?usp=sharing",         # dossier de dépôt des livrables élèves
 }
 
 # =====================================================================
