@@ -35,6 +35,7 @@ def s1():
                  "Plancher bas du logement (dessus à ±0,00) et dalle brute du garage (dessus à -0,14 m).",
                  "Vérifiez en 3D et dans une coupe."])
              + f'<p class="memo-in"><a class="memo-link" href="{MEMO}03-creer-type-mur.html" target="_blank" rel="noopener"><span class="memo-link-num mono">MÉMO 03</span> ▶ Créer un type de mur</a></p>'
+             + f'<p class="memo-in"><a class="memo-link" href="{MEMO}04-mur-entre-niveaux.html" target="_blank" rel="noopener"><span class="memo-link-num mono">MÉMO 04</span> ▶ Modéliser un mur entre deux niveaux</a></p>'
              + methode("Pourquoi l'épaisseur des murs compte", "<p>La surface de plancher se mesure au nu intérieur des murs extérieurs. Avec des murs de 43,1 cm, elle est d'environ 147 m². Avec des murs plus fins, elle dépasserait 150 m² : l'architecte deviendrait obligatoire. Respectez exactement les types du gabarit.</p>")),
             ("50 min", "Relevé de contrôle de la maquette",
              "<p>Mesurez dans Revit et comparez aux valeurs attendues. Corrigez tout écart avant de partir.</p>"
@@ -78,7 +79,8 @@ def s2():
              ol(["Placez portes, fenêtres et baies selon l'esquisse (familles du gabarit), en respectant les hauteurs d'appui des façades.",
                  "Renseignez la <b>Marque</b> de chaque type : F01, F02… pour les fenêtres, P01… pour les portes. Étiquetez-les en plan.",
                  "Placez les équipements sanitaires et la cuisine en respectant les dégagements.",
-                 "Ouvrez les nomenclatures de portes et de fenêtres du gabarit et vérifiez-les."])),
+                 "Ouvrez les nomenclatures de portes et de fenêtres du gabarit et vérifiez-les."])
+             + f'<p class="memo-in"><a class="memo-link" href="{MEMO}05-placer-porte.html" target="_blank" rel="noopener"><span class="memo-link-num mono">MÉMO 05</span> ▶ Placer une porte dans une cloison</a></p>'),
             ("40 min", "Contrôle de la maquette",
              fiche("B · Contrôle – maquette indice B",
                    champs(("Nombre de fenêtres et baies",), ("Nombre de portes",), ("Surface totale des baies (m²)",)),

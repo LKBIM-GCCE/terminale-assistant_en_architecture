@@ -133,10 +133,16 @@ def checklist(page_id, items):
 MEMOS = [
     {"num": "02", "fichier": "02-importer-dwg.html", "titre": "Importer un fichier DWG",
      "sous": "Mettre un plan AutoCAD en fond de plan dans Revit", "chemin": ["Insérer", "Importer", "Importer CAO"],
-     "seances": [("MDQB S2", "mdqb/s2.html")]},
+     "seances": [("MDQB S2", "mdqb/s2.html"), ("Villa U22 S1", "villa/u22-s1.html")]},
     {"num": "03", "fichier": "03-creer-type-mur.html", "titre": "Créer un type de mur",
      "sous": "Exemple : cloison 72/48 (plaque + isolant + plaque)", "chemin": ["Architecture", "Mur", "Modifier le type"],
-     "seances": [("MDQB S2", "mdqb/s2.html")]},
+     "seances": [("MDQB S2", "mdqb/s2.html"), ("Villa U22 S1", "villa/u22-s1.html")]},
+    {"num": "04", "fichier": "04-mur-entre-niveaux.html", "titre": "Modéliser un mur entre deux niveaux",
+     "sous": "Du Niveau 0 au Niveau 1, avec une hauteur liée aux niveaux", "chemin": ["Architecture", "Mur", "Hauteur : Niveau 1"],
+     "seances": [("MDQB S3", "mdqb/s3.html"), ("Villa U22 S1", "villa/u22-s1.html")]},
+    {"num": "05", "fichier": "05-placer-porte.html", "titre": "Placer une porte dans une cloison",
+     "sous": "Exemple : porte intérieure 0,73 × 2,04 m dans la cloison 72/48", "chemin": ["Architecture", "Porte"],
+     "seances": [("MDQB S3", "mdqb/s3.html"), ("Villa U22 S2", "villa/u22-s2.html")]},
 ]
 MEMO = {m["num"]: m for m in MEMOS}
 
@@ -354,11 +360,11 @@ SEANCES = [
       ul(["Modélisez doublages et cloisons sur le fond DWG, ligne de justification adaptée (nu fini).",
           "Choisissez le type selon le local : coupe-feu ½ h, 1 h, 2 h, cloison des sanitaires, supports de cloisons mobiles.",
           "Réglez les hauteurs prescrites : sous plancher, sous faux plafond, ou faux plafond + 10 cm.",
-          "Attachez les cloisons au niveau supérieur quand c'est demandé."])),
+          "Attachez les cloisons au niveau supérieur quand c'est demandé."]) + f'<p class="memo-in">{lien_memo("04")}</p>'),
      ("75 min", "B · Portes et châssis",
       ul(["Insérez les portes coupe-feu, les portes à âme pleine et les châssis fixes (dimensions suivant plan).",
           "Vérifiez les largeurs de passage (accessibilité ERP).",
-          "Renseignez le paramètre Lot CCTP."])),
+          "Renseignez le paramètre Lot CCTP."]) + f'<p class="memo-in">{lien_memo("05")}</p>'),
      ("30 min", "C · Contrôle", ul(["Superposez la maquette et le DWG : aucun écart visible.", "Vérifiez une coupe par local technique."])),
    ],
    "livrables": ["Maquette indice B : cloisonnement et menuiseries intérieures"],
