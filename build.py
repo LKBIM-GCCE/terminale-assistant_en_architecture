@@ -109,7 +109,7 @@ def bloc_acquis(n, pid):
         lis = "".join(f'<li><label><input type="checkbox" data-store="{pid}-acq-{i}"> <span>{t}</span></label></li>' for i, t in items)
         return f'<div><p class="label">{titre}</p><ul class="todo">{lis}</ul></div>'
     return (f'<section class="acquis"><h2>À la fin de la séance, je sais…</h2>'
-            f'<p class="acquis-aide">C\'est ce qui sera vérifié. Cochez chaque ligne quand vous en êtes capable ; la fiche synthèse reprend ces points.</p>'
+            f'<p class="acquis-aide">C\'est ce qui sera vérifié. Cochez chaque ligne quand vous en êtes capable ; la fiche synthèse reprend ces acquis.</p>'
             f'<div class="acquis-cols">{col("S", "Savoirs")}{col("F", "Savoir-faire")}</div></section>')
 
 def drive(key, label):
@@ -191,7 +191,7 @@ def grille_competences(n, pid):
         rows += f'<tr>{comp}<td>{e(ind)}</td>{cases}</tr>'
     return f'''<section class="wrap section grille-comp">
   <h2>Grille d'évaluation par compétences</h2>
-  <p class="section-lead">Positionnement sur chaque indicateur, sans note : l'élève s'auto-évalue, l'enseignant valide.</p>
+  <p class="section-lead">Évaluation par compétences : pour chaque indicateur, l'élève se positionne, puis l'enseignant valide le niveau de maîtrise.</p>
   <div class="table-fit"><table class="data grille-c">
     <colgroup><col class="g-comp"><col class="g-ind"><col class="g-niv"><col class="g-niv"><col class="g-niv"><col class="g-niv"></colgroup>
     <thead><tr><th scope="col">Compétence</th><th scope="col">Indicateur de réussite</th>{head}</tr></thead>
@@ -567,7 +567,7 @@ def page_classe():
   </div>
   <div class="note">
     <div class="section-head"><span class="section-num mono">05</span><h2>Épreuve E22</h2></div>
-    {ul(["Production de documents graphiques · 6 h sur poste · coefficient 3.",
+    {ul(["Production de documents graphiques · 6 h sur poste.",
          "Compétences évaluées : <b>C2.3</b> et <b>C3.4</b>.",
          "Toujours demandé : maquette .ifc + format natif, plans mis en page, détail à main levée."])}
   </div>
