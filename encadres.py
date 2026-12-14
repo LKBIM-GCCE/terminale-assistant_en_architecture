@@ -50,7 +50,7 @@ def realite_dce(exercice, pourquoi):
 def cartouche(modele=None, familles=None):
     lien = (f'<p><a class="res-link" href="{familles}" target="_blank" rel="noopener">Familles Revit de cartouche (A0 et A3)</a> : à charger dans le projet (Insérer › Charger la famille), puis renseigner les paramètres du projet et de la feuille.</p>' if familles else '')
     lien += (f'<p><a class="res-link" href="{modele}" target="_blank" rel="noopener">Modèle de cartouche rempli</a></p>' if modele
-            else '<p class="small">Modèle de cartouche rempli : <i>à venir</i>.</p>')
+            else '')
     return f'''<details class="methode"><summary>Règles · Remplir un cartouche</summary><div>
 <p>Le cartouche est la <b>carte d'identité</b> de la feuille : sans lui, personne ne sait ce qu'il regarde ni si c'est la dernière version (NF EN ISO 9431, NF EN ISO 7200).</p>
 <div class="regles-cols">
@@ -61,7 +61,7 @@ def cartouche(modele=None, familles=None):
 
 def guidage_detail(lieu, sujet, echelle, attendus, exemple=None):
     ex = (f'<p><a class="res-link" href="{exemple}" target="_blank" rel="noopener">Exemple de production attendue (A3)</a></p>' if exemple
-          else '<p class="small">Exemple de production attendue (détail A3) : <i>à venir</i>.</p>')
+          else '')
     etapes = ["Repérer le détail sur le plan ou la coupe : un <b>cercle de repère</b> (D1) au bon endroit.",
               f"Cadrer : feuille, cartouche, titre « Détail D1 », échelle <b>{echelle}</b> (calculer : 1 cm sur la feuille = combien en réel ?).",
               "Tracer d'abord les <b>supports</b> (dalle, mur porteur), en traits fins.",
