@@ -146,17 +146,13 @@ def bloc_synthese(s):
             out += f'<div class="table-scroll"><table class="syn-table" data-syn="table"><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>'
         elif k == "box":
             out += f'<div class="syn-box" data-syn="box" data-titre="{e(b[1])}"><p class="syn-box-t">{e(b[1])}</p><p>{md(b[2])}</p></div>'
+    import glob, os
+    base = f'LKBIM-VILLA-{u.upper()}-S0{s["n"]}-FICHE_SYNTHESE'
+    imgs = sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'syntheses', base + '-*.jpg')))
+    pages = "".join(f'<img src="syntheses/{os.path.basename(i)}" alt="Fiche synthèse S{s["n"]}, page {k}" loading="lazy">' for k, i in enumerate(imgs, 1))
     return f'''<section class="synthese" data-objectif="{e(d["objectif"])}">
-  <div class="synthese-top"><h2>Fiche synthèse</h2><button type="button" class="btn btn-ghost" data-pdf-action="synthese">Télécharger la fiche synthèse (PDF)</button></div>
-  <div class="syn-sheet">
-    <div class="syn-head">
-      <div class="syn-code mono">{p["code"]}<br>S{s["n"]}</div>
-      <div class="syn-head-t"><p class="syn-kicker">Fiche synthèse</p><p class="syn-title">{e(s["titre"])}</p>
-        <p class="syn-meta">Villa DUPONT · {e(p["nom"])} · {e(s["jour"])}</p></div>
-    </div>
-    <p class="syn-obj"><b>Objectif de la séance :</b> {e(d["objectif"])}</p>
-    {out}
-  </div>
+  <div class="synthese-top"><h2>Fiche synthèse</h2><a class="btn btn-ghost" href="syntheses/{base}.pdf" target="_blank" rel="noopener">Télécharger la fiche synthèse (PDF)</a></div>
+  <div class="syn-pages">{pages}</div>
 </section>'''
 
 
