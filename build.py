@@ -352,7 +352,7 @@ SEANCES = [
      ("45 min", "A · Niveaux et fond de plan",
       ul(["Enregistrez la maquette sous <span class=\"mono\">TEBAA_MDQB_NOM_Prenom.rvt</span>.",
           "Contrôlez les niveaux et la hauteur sous plafond dans une coupe.",
-          "Liez le DWG du RDC : unités en mètres, couche visible seulement, positionnement manuel.",
+          "Importez le DWG du RDC (ou liez-le s'il doit évoluer) : unités en mètres, positionnement manuel.",
           "Calez le DWG sur deux poteaux, puis <b>épinglez-le</b>."])
       + "{M_DWG}"),
      ("90 min", "B · Types de murs, sols et plafonds",

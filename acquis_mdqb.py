@@ -13,7 +13,7 @@ ACQUIS = {
      ("S", "Je sais lire la **structure d'un type composé** : couches, matériaux, fonction de chaque couche, épaisseur totale.", "Structure d'un type composé"),
      ("S", "Je sais à quoi sert un **paramètre partagé** : ajouter une information utile, comme le lot du CCTP.", "Rôle d'un paramètre partagé"),
      ("F", "Je sais **enregistrer la maquette au bon nom** et organiser mes vues.", "Enregistrer au bon nom"),
-     ("F", "Je sais **lier un DWG** : unités, calage sur deux points, épinglage.", "Lier, caler, épingler un DWG"),
+     ("F", "Je sais **insérer un DWG en fond de plan** : unités, calage sur deux points, épinglage.", "Insérer, caler, épingler un DWG"),
      ("F", "Je sais **dupliquer et modifier un type** de mur, de sol ou de plafond.", "Dupliquer et modifier un type")],
  3: [("S", "Je sais **choisir une cloison selon le local** : coupe-feu ½ h, 1 h ou 2 h, sanitaires, local technique.", "Cloison selon le local"),
      ("S", "Je connais les **familles de portes** : coupe-feu, à âme pleine, châssis fixe.", "Familles de portes"),
