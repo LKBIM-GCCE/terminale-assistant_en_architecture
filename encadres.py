@@ -47,9 +47,10 @@ def realite_dce(exercice, pourquoi):
 <p class="small"><b>Est-ce normé ?</b> Aucun texte ne liste le contenu d'un plan DCE. L'<b>arrêté du 22 mars 2019</b> fixe le niveau de définition des études de projet : plans <b>généralement au 1/50</b>, détails significatifs <b>du 1/20 au 1/2</b>, plans de repérage. La représentation suit les normes <b>NF P02-001</b> (représentation), <b>NF P02-005</b> (cotation) et <b>NF EN ISO 9431</b> (cartouche). Le reste dépend du contrat de maîtrise d'œuvre et de la charte de l'agence.</p>
 </div>'''
 
-def cartouche(modele=None):
-    lien = (f'<p><a class="res-link" href="{modele}" target="_blank" rel="noopener">Modèle de cartouche rempli</a></p>' if modele
-            else '<p class="small">Modèle de cartouche rempli et famille Revit : <i>à venir</i>.</p>')
+def cartouche(modele=None, familles=None):
+    lien = (f'<p><a class="res-link" href="{familles}" target="_blank" rel="noopener">Familles Revit de cartouche (A0 et A3)</a> : à charger dans le projet (Insérer › Charger la famille), puis renseigner les paramètres du projet et de la feuille.</p>' if familles else '')
+    lien += (f'<p><a class="res-link" href="{modele}" target="_blank" rel="noopener">Modèle de cartouche rempli</a></p>' if modele
+            else '<p class="small">Modèle de cartouche rempli : <i>à venir</i>.</p>')
     return f'''<details class="methode"><summary>Règles · Remplir un cartouche</summary><div>
 <p>Le cartouche est la <b>carte d'identité</b> de la feuille : sans lui, personne ne sait ce qu'il regarde ni si c'est la dernière version (NF EN ISO 9431, NF EN ISO 7200).</p>
 <div class="regles-cols">

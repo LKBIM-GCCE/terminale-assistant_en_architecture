@@ -28,6 +28,7 @@ DRIVE = {
     "mdqb_maquette": "https://drive.google.com/drive/folders/1VJixy9ycNWsSFWpldeWZAxLlIw09SQsr?usp=drive_link",      # maquette clos-couvert .rvt + .ifc
     "mdqb_depot": "https://drive.google.com/drive/folders/17vgysIBmHUOe19bt6wQwBU5UmCSaGpYS?usp=sharing",         # dossier de dépôt des livrables élèves
     "mdqb_cartouche": "",        # modèle de cartouche rempli (PDF) — fourni par Kevin
+    "mdqb_cartouches": "https://drive.google.com/drive/folders/1ThHgniPoX8GLsnOI0EEJ1Wh8B_U02dEq?usp=sharing",  # familles Revit de cartouche A0 et A3
     "mdqb_detail_exemple": "",   # exemple de détail A3 (PDF) — fourni par Kevin
 }
 
@@ -86,7 +87,7 @@ COMPETENCES = [
 NOMMAGE = [
     ("Maquette", "TEBAA_MDQB_NOM_Prenom.rvt"),
     ("Export IFC", "TEBAA_MDQB_NOM_Prenom.ifc"),
-    ("Plans PDF", "MDQB_NOM_Prenom_P05_Cloisonnement.pdf"),
+    ("Feuilles PDF", "MDQB_NOM_Prenom_P05_Plan-RDC.pdf · MDQB_NOM_Prenom_D01_Detail.pdf"),
     ("Tableau", "MDQB_NOM_Prenom_S1_Types.csv"),
 ]
 
@@ -164,7 +165,7 @@ MEMOS = [
      "sous": "Livrer la maquette aux partenaires (BET, entreprises)", "chemin": ["Fichier", "Exporter", "IFC"],
      "seances": [("MDQB S5", "mdqb/s5.html"), ("Villa U22 S5", "villa/u22-s5.html")]},
     {"num": "09", "fichier": "09-export-pdf.html", "titre": "Exporter un plan en PDF",
-     "sous": "Exemple : feuilles P05 et P06 au format A3", "chemin": ["Fichier", "Exporter", "PDF"],
+     "sous": "Exemple : feuille P05 (A0) et détail D01 (A3)", "chemin": ["Fichier", "Exporter", "PDF"],
      "seances": [("MDQB S5", "mdqb/s5.html"), ("Villa U22 S4", "villa/u22-s4.html")]},
 ]
 MEMO = {m["num"]: m for m in MEMOS}
@@ -199,7 +200,7 @@ GRILLES = {
      ("C2.3", "Les choix coupe-feu et acoustiques sont cohérents avec les locaux"),
      ("C2.3", "Les incohérences du dossier sont relevées et une solution est proposée"),
      ("C3.4", "La maquette du second œuvre est complète et juste ; les pièces et surfaces sont conformes"),
-     ("C3.4", "Le plan plâtrerie n°5 et le plan plafond n°6 sont cotés, repérés et légendés"),
+     ("C3.4", "La feuille P05 est complète : plan plâtrerie n°5 coté, plan plafond n°6 et repérage des sols légendés"),
      ("C3.4", "Les feuilles sont au bon format (plan au 1/50 sur A0, détail sur A3), mises en page (cartouche, échelle, indice, Nord) et exportées au bon nom"),
      ("C3.4", "Le détail à main levée au 1/10 est juste : matériaux désignés, couches cotées")],
 }
@@ -437,11 +438,13 @@ SEANCES = [
    "prob": "Le dossier est-il prêt à être transmis aux entreprises ?",
    "eval": "Sommative",
    "situation": "L'architecte attend les plans de second œuvre pour le dossier PRO. Vous produisez les plans, les exports et un détail.",
-   "donne": [("mdqb_depot", "Dossier de dépôt du rendu")],
+   "donne": [("mdqb_cartouches", "Familles Revit de cartouche (A0 et A3)"), ("mdqb_depot", "Dossier de dépôt du rendu")],
    "parties": [
      ("75 min", "A · Plans de repérage pour les entreprises",
-      ul(["<b>Plan plâtrerie n°5</b> : cloisonnement coté selon les règles ci-dessous, chaque type repéré, légende des cloisons et doublages.",
-          "<b>Plan plafond n°6</b> : repérage couleur des types de faux plafond et des HSFP, légende.",
+      ul(["Une seule <b>feuille A0 n° P05 « Plan RDC »</b>, qui regroupe trois vues :",
+          "<b>Plan plâtrerie n°5</b> (1/50) : cloisonnement coté selon les règles ci-dessous, chaque type repéré, légende des cloisons et doublages.",
+          "<b>Plan plafond n°6</b> (1/100) : repérage couleur des types de faux plafond et des HSFP, légende.",
+          "<b>Repérage des sols</b> (1/100) : types de revêtement de sol, légende.",
           "Vue 3D plongeante du second œuvre."])
       + EN.regles_cotation(contexte="<p><b>Sur le plan n°5</b> : partez d'un repère fixe du clos-couvert (nu fini d'un mur ou axe d'un poteau), cotez la position et l'épaisseur de chaque cloison, puis la largeur et la position de chaque porte.</p>")
       + EN.realite_dce(["Le plan n°5 cote <b>le cloisonnement</b> : position et épaisseur des cloisons, portes.",
@@ -449,19 +452,19 @@ SEANCES = [
                        "la séquence porte sur le second œuvre ; le clos-couvert est déjà défini et coté par l'architecte. On se concentre sur ce que le lot 07 doit implanter.")
       + methode_memo("07")),
      ("45 min", "B · Des feuilles lisibles et transmissibles",
-      ul(["Plan du RDC au <b>1/50 sur une feuille A0</b> (cartouche A0 de Revit) : à cette échelle, le bâtiment (≈ 22 × 21 m) mesure déjà 44 × 42 cm, sans les cotes, les repérages ni le cartouche. Un A3 ne suffit pas.",
+      ul(["Feuille P05 : <b>A0</b> (cartouche A0 de Revit). Le plan au 1/50 : à cette échelle, le bâtiment (≈ 22 × 21 m) mesure déjà 44 × 42 cm, sans les cotes, les repérages ni le cartouche. Un A3 ne suffit pas.",
           "Repérages sol et plafond au 1/100 sur la même feuille ; <b>cartouche complet</b> (phase DCE, numéro, indice).",
           "Exports PDF, IFC et RVT au bon nom dans <span class=\"mono\">03_Livrables/S5_Rendu</span>."])
-      + EN.cartouche(DRIVE.get("mdqb_cartouche") or None) + methode_memo("06") + methode_memo("09") + methode_memo("08")),
+      + EN.cartouche(DRIVE.get("mdqb_cartouche") or None, DRIVE.get("mdqb_cartouches") or None) + methode_memo("06") + methode_memo("09") + methode_memo("08")),
      ("60 min", "C · Expliquer un point technique par un détail",
-      EN.guidage_detail("sur votre plan n°5, une <b>cloison coupe-feu ½ h</b> qui rejoint la dalle entre deux locaux à faux plafond : placez le repère D1.",
-                        "la <b>jonction entre la cloison coupe-feu et le faux plafond</b>, en coupe verticale.",
+      EN.guidage_detail("la <b>cloison EI 120</b> entre la circulation-hall et le rangement 2, au droit de l'axe 2 : placez le repère D1 sur la coupe AA et sur le plan.",
+                        "la jonction entre la cloison EI 120 (2 × Promatec-H 12 + ossature et isolant 48 + 2 × Promatec-H 12), qui monte jusqu'à la dalle, et <b>deux faux plafonds différents</b> : lames de bois d'un côté (HSFP 2,60 m), BA15 sur ossature de l'autre (HSFP 2,50 m). <b>À compléter</b> : l'ossature, les suspentes et les fixations de chaque plafond, et leur liaison avec la cloison.",
                         "1/10",
-                        ["Sur papier, format A4 ou A3, avec cartouche", "Échelle 1/10 respectée", "Chaque matériau hachuré, désigné, avec son épaisseur",
-                         "Couches et dimensions utiles cotées", "C'est un <b>premier</b> détail : il sera repris en séquence 2 et en sujet blanc"],
+                        ["Feuille A3 n° D01, avec cartouche A3", "Vues : détail au 1/10, coupe AA et repérage en plan", "Chaque matériau hachuré, désigné, avec son épaisseur",
+                         "<b>Les deux ossatures et leurs fixations différenciées</b>", "Couches et hauteurs cotées (HSFP 2,50 et 2,60)", "C'est un <b>premier</b> détail : il sera repris en séquence 2 et en sujet blanc"],
                         DRIVE.get("mdqb_detail_exemple") or None)),
    ],
-   "livrables": ["Plan plâtrerie n°5 et plan plafond n°6 (PDF A0)", "Maquette .rvt et .ifc", "Détail au 1/10 (A3)"],
+   "livrables": ["Feuille P05 · Plan RDC (PDF A0) : plâtrerie n°5, plafond n°6, sols", "Feuille D01 · Détail au 1/10 (PDF A3)", "Maquette .rvt et .ifc"],
    "check": ["Plans cotés et légendés", "Cartouche complet", "Exports PDF, IFC, RVT nommés", "Détail désigné et coté"],
    },
 ]
@@ -711,8 +714,8 @@ def page_mdqb():
   </figure>
   <div class="note">
     <div class="section-head"><span class="section-num mono">02</span><h2>Ce que vous livrez</h2></div>
-    {ul(["Maquette complétée du second œuvre (.rvt + .ifc)", "Plan plâtrerie n°5 : cloisonnement coté et légendé",
-         "Plan plafond n°6 : types et hauteurs de faux plafonds", "Nomenclatures des pièces et des finitions", "Détail à main levée au 1/10"], "deliverables")}
+    {ul(["Maquette complétée du second œuvre (.rvt + .ifc)", "Feuille P05 (A0) : plan plâtrerie n°5 coté et légendé",
+         "Plan plafond n°6 et repérage des sols (sur la même feuille P05)", "Nomenclatures des pièces et des finitions", "Feuille D01 (A3) : détail au 1/10"], "deliverables")}
   </div>
 </section>
 <section class="wrap section">
