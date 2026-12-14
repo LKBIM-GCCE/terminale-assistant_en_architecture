@@ -200,7 +200,7 @@ GRILLES = {
      ("C2.3", "Les incohérences du dossier sont relevées et une solution est proposée"),
      ("C3.4", "La maquette du second œuvre est complète et juste ; les pièces et surfaces sont conformes"),
      ("C3.4", "Le plan plâtrerie n°5 et le plan plafond n°6 sont cotés, repérés et légendés"),
-     ("C3.4", "Les feuilles A3 sont mises en page (cartouche, échelle, indice, Nord) et exportées au bon nom"),
+     ("C3.4", "Les feuilles sont au bon format (plan au 1/50 sur A0, détail sur A3), mises en page (cartouche, échelle, indice, Nord) et exportées au bon nom"),
      ("C3.4", "Le détail à main levée au 1/10 est juste : matériaux désignés, couches cotées")],
 }
 
@@ -449,7 +449,8 @@ SEANCES = [
                        "la séquence porte sur le second œuvre ; le clos-couvert est déjà défini et coté par l'architecte. On se concentre sur ce que le lot 07 doit implanter.")
       + methode_memo("07")),
      ("45 min", "B · Des feuilles lisibles et transmissibles",
-      ul(["Feuilles A3 avec <b>cartouche complet</b> (phase PRO, indice), échelles adaptées.",
+      ul(["Plan du RDC au <b>1/50 sur une feuille A0</b> (cartouche A0 de Revit) : à cette échelle, le bâtiment (≈ 22 × 21 m) mesure déjà 44 × 42 cm, sans les cotes, les repérages ni le cartouche. Un A3 ne suffit pas.",
+          "Repérages sol et plafond au 1/100 sur la même feuille ; <b>cartouche complet</b> (phase DCE, numéro, indice).",
           "Exports PDF, IFC et RVT au bon nom dans <span class=\"mono\">03_Livrables/S5_Rendu</span>."])
       + EN.cartouche(DRIVE.get("mdqb_cartouche") or None) + methode_memo("06") + methode_memo("09") + methode_memo("08")),
      ("60 min", "C · Expliquer un point technique par un détail",
@@ -460,7 +461,7 @@ SEANCES = [
                          "Couches et dimensions utiles cotées", "C'est un <b>premier</b> détail : il sera repris en séquence 2 et en sujet blanc"],
                         DRIVE.get("mdqb_detail_exemple") or None)),
    ],
-   "livrables": ["Plan plâtrerie n°5 et plan plafond n°6 (PDF A3)", "Maquette .rvt et .ifc", "Détail au 1/10"],
+   "livrables": ["Plan plâtrerie n°5 et plan plafond n°6 (PDF A0)", "Maquette .rvt et .ifc", "Détail au 1/10 (A3)"],
    "check": ["Plans cotés et légendés", "Cartouche complet", "Exports PDF, IFC, RVT nommés", "Détail désigné et coté"],
    },
 ]

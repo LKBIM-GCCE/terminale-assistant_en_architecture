@@ -32,6 +32,6 @@ ACQUIS = {
      ("S", "Je suis capable de vérifier les **éléments obligatoires d'une feuille** : cartouche, échelle, indice, Nord.", "Cartouche, échelle, indice, Nord"),
      ("S", "Je suis capable d'expliquer à quoi sert chaque **format** : PDF pour lire, IFC pour échanger, RVT pour travailler.", "PDF / IFC / RVT"),
      ("F", "Je suis capable de **coter un plan de cloisonnement** selon les règles : hiérarchie des chaînes, pas de doublon, rien d'oublié.", "Coter selon les règles"),
-     ("F", "Je suis capable de **mettre en page une feuille A3** et l'exporter au bon nom.", "Feuille A3 + export nommé"),
+     ("F", "Je suis capable de **choisir le format de feuille adapté à l'échelle** (A0 pour un plan au 1/50, A3 pour un détail), de la mettre en page et de l'exporter au bon nom.", "Bon format + export nommé"),
      ("F", "Je suis capable de dessiner, avec guidage, un premier **détail à main levée au 1/10**, avec les matériaux désignés et les couches cotées.", "Détail au 1/10 désigné et coté")],
 }

@@ -41,7 +41,8 @@ def realite_dce(exercice, pourquoi):
 {_ul(["Axes et trame des poteaux, repérés (A, B… / 1, 2…)", "Cotes extérieures complètes (3 ou 4 lignes) et cotes intérieures",
       "Ouvertures repérées, avec leurs dimensions", "Désignation, surface et HSFP de chaque local",
       "Niveaux finis, repères de coupes et de détails", "Légende des types, renvois au CCTP",
-      "Nord, échelle, cartouche en <b>phase DCE</b> avec indice"])}</div>
+      "Nord, échelle, cartouche en <b>phase DCE</b> avec indice",
+      "Un <b>format adapté à l'échelle</b> : un plan de bâtiment au 1/50 se rend en A1 ou en A0"])}</div>
 </div>
 <p class="small"><b>Est-ce normé ?</b> Aucun texte ne liste le contenu d'un plan DCE. L'<b>arrêté du 22 mars 2019</b> fixe le niveau de définition des études de projet : plans <b>généralement au 1/50</b>, détails significatifs <b>du 1/20 au 1/2</b>, plans de repérage. La représentation suit les normes <b>NF P02-001</b> (représentation), <b>NF P02-005</b> (cotation) et <b>NF EN ISO 9431</b> (cartouche). Le reste dépend du contrat de maîtrise d'œuvre et de la charte de l'agence.</p>
 </div>'''
