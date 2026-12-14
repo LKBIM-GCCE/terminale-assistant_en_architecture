@@ -4,6 +4,7 @@ from fiches import *
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from memos_methodes import methode_memo
+import encadres as EN
 
 R = "ressources/"
 MEMO = "../memos-revit/"
@@ -16,7 +17,7 @@ def s1():
         "prob": "Comment démarrer une maquette fiable, fidèle à l'esquisse, qui servira à produire toutes les pièces du permis ?",
         "situation": "Le chef de projet vous confie la maquette Revit de la villa. Le gabarit de l'agence est fourni : familles, types de parois, vues et feuilles sont prêts. Vous modélisez l'esquisse telle quelle ; les modifications du pôle réglementation arriveront lundi.",
         "img": "villa-plan-rdc.jpg",
-        "acquis": [("S", "Le rôle d'un **gabarit** et d'un **fond de plan lié** (et non importé)"),
+        "acquis": [("S", "Le rôle d'un **gabarit** et d'un **fond de plan** importé puis épinglé"),
                    ("S", "La composition d'un **mur composé** : couches, fonctions, noyau, épaisseur totale"),
                    ("F", "Caler un DWG, contrôler les **niveaux** et le **quadrillage**"),
                    ("F", "Modéliser murs, cloisons et plancher bas avec le **bon type** et la **bonne justification**")],
@@ -133,7 +134,8 @@ def s3():
             ("90 min", "Plan de masse PC02 et plan du RdC",
              ol(["Dupliquez la vue Site avec détails, renommez-la <b>PC02 – PLAN DE MASSE</b>, échelle 1/200.",
                  "Ajoutez les annotations de la liste ci-dessous.",
-                 "Finalisez la vue <b>PLAN RDC</b> : cotations extérieures et intérieures, étiquettes de pièces (nom et surface)."])
+                 "Finalisez la vue <b>PLAN RDC</b> : cotations extérieures et intérieures <b>selon les règles ci-dessous</b>, étiquettes de pièces (nom et surface)."])
+             + EN.regles_cotation(contexte="<p><b>Sur le plan de masse PC02</b> : cotez les dimensions extérieures de la maison et chaque recul, depuis la limite de propriété jusqu'au nu extérieur du mur. Une règle du PLU non cotée n'est pas démontrée.</p>")
              + methode_memo("07", MEMO)
              + fiche("C · Contenu du plan de masse",
                      coches("", ["Cotes des limites et des reculs", "Cotes de niveau TN, RdC, faîtage", "Flèche Nord et échelle graphique", "Accès, stationnement, clôture, portail",
@@ -181,6 +183,7 @@ def s4():
              ol(["Une feuille A3 par pièce : PC01, PC02, PC03, PC05, plus la justification de surface.",
                  "Révision : indice A – Dépôt PC.",
                  "Exportez un PDF par feuille, nommé <span class=\"mono\">NOM_Prenom_PC02_Plan-de-masse.pdf</span>."])
+             + EN.cartouche()
              + methode_memo("06", MEMO)
              + methode_memo("09", MEMO)
              + fiche("B · Contrôle des feuilles",
@@ -227,7 +230,7 @@ def s5():
                      coches("Contrôle", ["Même point de vue que la photo", "Proportions vérifiées", "Teintes identiques aux façades et à la notice", "Végétation projetée ajoutée",
                                          "PC06 exporté en PDF"]))),
             ("60 min", "Détail à main levée",
-             "<p>Sur feuille A4, au crayon, à l'échelle 1/5 : coupe verticale sur le seuil de la baie du séjour donnant sur la terrasse, sans marche entre l'intérieur et l'extérieur.</p>"
+             EN.guidage_detail("sur le plan du RdC, au droit de la <b>baie du séjour donnant sur la terrasse</b> : placez le repère D1.", "une coupe verticale sur le <b>seuil de la baie</b>, sans marche entre l'intérieur et l'extérieur.", "1/5", ["Sur feuille A4, au crayon, avec cartouche", "Échelle 1/5 respectée", "Chaque matériau hachuré, désigné, avec son épaisseur", "Continuité de l'isolation et écoulement de l'eau montrés", "Deuxième détail de l'année : moins de guidage qu'en MDQB"])
              + fiche("C · Désignation des matériaux du détail",
                      liste("", ["Repère", "Matériau / ouvrage", "Épaisseur"], n=6, exemple=["1", "Dallage béton armé", "12 cm"]),
                      coches("Auto-contrôle", ["Échelle 1/5 respectée", "Tous les matériaux désignés", "Hachures conventionnelles", "Continuité de l'isolation traitée",

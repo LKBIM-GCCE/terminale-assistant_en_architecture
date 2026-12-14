@@ -27,6 +27,8 @@ DRIVE = {
     "mdqb_cctp": "https://drive.google.com/drive/folders/1TS-9cxZoPV3If0CxvfkYHG1uH3xUf70Y?usp=drive_link",          # CCTP lots 03, 06, 07, 08
     "mdqb_maquette": "https://drive.google.com/drive/folders/1VJixy9ycNWsSFWpldeWZAxLlIw09SQsr?usp=drive_link",      # maquette clos-couvert .rvt + .ifc
     "mdqb_depot": "https://drive.google.com/drive/folders/17vgysIBmHUOe19bt6wQwBU5UmCSaGpYS?usp=sharing",         # dossier de dépôt des livrables élèves
+    "mdqb_cartouche": "",        # modèle de cartouche rempli (PDF) — fourni par Kevin
+    "mdqb_detail_exemple": "",   # exemple de détail A3 (PDF) — fourni par Kevin
 }
 
 # =====================================================================
@@ -100,6 +102,7 @@ ARBO = """NOM_Prenom_MDQB/
 
 from acquis_mdqb import ACQUIS
 from memos_methodes import methode_memo
+import encadres as EN
 
 def md(t):
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", e(t))
@@ -109,7 +112,7 @@ def bloc_acquis(n, pid):
         items = [(i, md(t)) for i, (k, t, _) in enumerate(ACQUIS[n]) if k == kind]
         lis = "".join(f'<li><label><input type="checkbox" data-store="{pid}-acq-{i}"> <span>{t}</span></label></li>' for i, t in items)
         return f'<div><p class="label">{titre}</p><ul class="todo">{lis}</ul></div>'
-    return (f'<section class="acquis"><h2>À la fin de la séance, je sais…</h2>'
+    return (f'<section class="acquis"><h2>À la fin de la séance, je suis capable de…</h2>'
             f'<p class="acquis-aide">C\'est ce qui sera vérifié. Cochez chaque ligne quand vous en êtes capable ; la fiche synthèse reprend ces acquis.</p>'
             f'<div class="acquis-cols">{col("S", "Savoirs")}{col("F", "Savoir-faire")}</div></section>')
 
@@ -215,13 +218,26 @@ def grille_competences(n, pid):
         cases = "".join(f'<td class="c"><input type="radio" name="{pid}-gr{i}" value="{k}" data-store="{pid}-gr-{i}" '
                         f'aria-label="{e(ind)} : {e(t)}"></td>' for k, (t, _) in enumerate(NIVEAUX))
         rows += f'<tr>{comp}<td>{e(ind)}</td>{cases}</tr>'
-    return f'''<section class="wrap section grille-comp">
-  <h2>Grille d'évaluation par compétences</h2>
-  <p class="section-lead">Évaluation par compétences : pour chaque indicateur, l'élève se positionne, puis l'enseignant valide le niveau de maîtrise.</p>
+    titre = next((x["titre"] for x in SEANCES if x["n"] == n), "")
+    depot = DRIVE.get("mdqb_depot", "")
+    lien_depot = f'<a class="btn btn-ghost" href="{e(depot)}" target="_blank" rel="noopener">Déposer sur le Drive</a>' if depot else ""
+    outils = f'''<div class="autoeval-bar">
+    <ol class="autoeval-steps"><li>Je me positionne honnêtement sur chaque indicateur.</li><li>J'exporte ma grille en PDF.</li><li>Je la dépose sur le Drive : l'enseignant la compare à son contrôle.</li></ol>
+    <div class="eleve-fields">
+      <label>Nom <input type="text" data-store="eleve-nom" autocomplete="family-name"></label>
+      <label>Prénom <input type="text" data-store="eleve-prenom" autocomplete="given-name"></label>
+    </div>
+    <div class="actions"><button type="button" class="btn" data-autoeval-export>Exporter mon autoévaluation (PDF)</button>{lien_depot}</div>
+  </div>
+  <script src="../assets/autoeval.js?v={asset_v()}" defer></script>'''
+    return f'''<section class="wrap section grille-comp" data-projet="MDQB" data-seance="{n}" data-pid="{pid}" data-titre="{e(titre)}">
+  <h2>Grille d'autoévaluation par compétences</h2>
+  <p class="section-lead">Pour chaque indicateur, je me positionne. L'enseignant fait ensuite son propre contrôle : la comparaison des deux grilles sert à adapter les prochaines séances.</p>
   <div class="table-fit"><table class="data grille-c">
     <colgroup><col class="g-comp"><col class="g-ind"><col class="g-niv"><col class="g-niv"><col class="g-niv"><col class="g-niv"></colgroup>
     <thead><tr><th scope="col">Compétence</th><th scope="col">Indicateur de réussite</th>{head}</tr></thead>
     <tbody>{rows}</tbody></table></div>
+  {outils}
 </section>'''
 
 def methode(titre, contenu, memo=None):
@@ -423,15 +439,26 @@ SEANCES = [
    "situation": "L'architecte attend les plans de second œuvre pour le dossier PRO. Vous produisez les plans, les exports et un détail.",
    "donne": [("mdqb_depot", "Dossier de dépôt du rendu")],
    "parties": [
-     ("75 min", "A · Plans du dossier PRO",
-      ul(["<b>Plan plâtrerie n°5</b> : cloisonnement coté, légende des types de cloisons et doublages.",
+     ("75 min", "A · Plans de repérage pour les entreprises",
+      ul(["<b>Plan plâtrerie n°5</b> : cloisonnement coté selon les règles ci-dessous, chaque type repéré, légende des cloisons et doublages.",
           "<b>Plan plafond n°6</b> : repérage couleur des types de faux plafond et des HSFP, légende.",
-          "Vue 3D plongeante du second œuvre."]) + methode_memo("07")),
-     ("45 min", "B · Mise en page et exports",
-      ul(["Feuilles A3 avec cartouche complété, échelles adaptées.",
-          "Exports PDF, IFC et RVT au bon nom dans <span class=\"mono\">03_Livrables/S5_Rendu</span>."]) + methode_memo("06") + methode_memo("09") + methode_memo("08")),
-     ("60 min", "C · Détail à main levée",
-      "<p>Au 1/10, sur papier : jonction entre une cloison coupe-feu et le faux plafond. Désignez tous les matériaux et cotez les couches.</p>"),
+          "Vue 3D plongeante du second œuvre."])
+      + EN.regles_cotation(contexte="<p><b>Sur le plan n°5</b> : partez d'un repère fixe du clos-couvert (nu fini d'un mur ou axe d'un poteau), cotez la position et l'épaisseur de chaque cloison, puis la largeur et la position de chaque porte.</p>")
+      + EN.realite_dce(["Le plan n°5 cote <b>le cloisonnement</b> : position et épaisseur des cloisons, portes.",
+                        "Le plan n°6 repère <b>les faux plafonds</b> et les HSFP."],
+                       "la séquence porte sur le second œuvre ; le clos-couvert est déjà défini et coté par l'architecte. On se concentre sur ce que le lot 07 doit implanter.")
+      + methode_memo("07")),
+     ("45 min", "B · Des feuilles lisibles et transmissibles",
+      ul(["Feuilles A3 avec <b>cartouche complet</b> (phase PRO, indice), échelles adaptées.",
+          "Exports PDF, IFC et RVT au bon nom dans <span class=\"mono\">03_Livrables/S5_Rendu</span>."])
+      + EN.cartouche(DRIVE.get("mdqb_cartouche") or None) + methode_memo("06") + methode_memo("09") + methode_memo("08")),
+     ("60 min", "C · Expliquer un point technique par un détail",
+      EN.guidage_detail("sur votre plan n°5, une <b>cloison coupe-feu ½ h</b> qui rejoint la dalle entre deux locaux à faux plafond : placez le repère D1.",
+                        "la <b>jonction entre la cloison coupe-feu et le faux plafond</b>, en coupe verticale.",
+                        "1/10",
+                        ["Sur papier, format A4 ou A3, avec cartouche", "Échelle 1/10 respectée", "Chaque matériau hachuré, désigné, avec son épaisseur",
+                         "Couches et dimensions utiles cotées", "C'est un <b>premier</b> détail : il sera repris en séquence 2 et en sujet blanc"],
+                        DRIVE.get("mdqb_detail_exemple") or None)),
    ],
    "livrables": ["Plan plâtrerie n°5 et plan plafond n°6 (PDF A3)", "Maquette .rvt et .ifc", "Détail au 1/10"],
    "check": ["Plans cotés et légendés", "Cartouche complet", "Exports PDF, IFC, RVT nommés", "Détail désigné et coté"],
@@ -469,7 +496,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
 
 def asset_v():
     h = hashlib.md5()
-    for f in ("assets/style.css", "assets/site.js"):
+    for f in ("assets/style.css", "assets/site.js", "assets/autoeval.js"):
         h.update(open(os.path.join(ROOT, f), "rb").read())
     return h.hexdigest()[:8]
 
@@ -704,6 +731,26 @@ def page_mdqb():
 </section>'''
     return doc("MDQB – Maison de quartier Bagatelle", body, 1, nav=nav_mdqb("index.html"), footer=cartouche_mdqb())
 
+# ---------------------------------------------------------------- tâches professionnelles (retour tuteur)
+TACHES = {
+ (1, "A · Fiche d'identité du projet"): "Avant de dessiner, l'assistant(e) d'agence s'approprie le dossier : qui commande, quoi, où, pour quel usage.",
+ (1, "B · Ce que contient la maquette"): "Faire l'état des lieux de la maquette reçue de l'architecte : ce qui existe, ce qui manque.",
+ (1, "C · Croquis à main levée des niveaux"): "Expliquer à un collègue, à main levée, les niveaux et les hauteurs du projet.",
+ (1, "D · Tableau des types de second œuvre"): "Traduire les CCTP en une liste d'ouvrages à produire : c'est le cahier des charges de la maquette.",
+ (2, "A · Niveaux et fond de plan"): "Préparer un support de travail fiable avant de produire : fond de plan juste, niveaux vérifiés.",
+ (2, "B · Types de murs, sols et plafonds"): "Disposer de toutes les compositions de parois prescrites par le CCTP, prêtes à l'emploi.",
+ (2, "C · Paramètre « Lot CCTP »"): "Rendre la maquette exploitable par lot, pour l'économiste et les entreprises.",
+ (3, "A · Doublages et cloisons"): "Implanter le cloisonnement prescrit : la bonne paroi, au bon endroit, à la bonne hauteur.",
+ (3, "B · Portes et châssis"): "Placer des menuiseries intérieures adaptées à l'usage des locaux et à l'accessibilité ERP.",
+ (3, "C · Contrôle"): "Vérifier son travail avant de le transmettre : une erreur sur le plan coûte cher sur le chantier.",
+ (4, "A · Sols et faux plafonds"): "Décrire les finitions de chaque local : sol et plafond, à la hauteur prescrite.",
+ (4, "B · Pièces et surfaces"): "Garantir que les surfaces annoncées au maître d'ouvrage sont justes.",
+ (4, "C · Nomenclature des finitions"): "Fournir un tableau des finitions exploitable par l'économiste et les entreprises.",
+ (5, "A · Plans de repérage pour les entreprises"): "Produire les plans que les entreprises utiliseront pour chiffrer puis réaliser les travaux : chaque cloison doit pouvoir être implantée sans vous appeler.",
+ (5, "B · Des feuilles lisibles et transmissibles"): "Transmettre des documents qui se lisent sans leur auteur, identifiables (phase, indice) et au bon format.",
+ (5, "C · Expliquer un point technique par un détail"): "Montrer à l'entreprise un point de construction que le plan ne montre pas.",
+}
+
 # ---------------------------------------------------------------- page séance
 def page_seance(s):
     pid = f"s{s['n']}"
@@ -713,6 +760,8 @@ def page_seance(s):
         c = c.replace("{FORM_IDENTITE}", form_identite()).replace("{MATRICE}", matrice_maquette()).replace("{TABLE_TYPES}", table_types())
         for k, v in METHODES.items():
             c = c.replace("{" + k + "}", v)
+        if (s["n"], titre) in TACHES:
+            c = EN.tache(TACHES[s["n"], titre]) + c
         parties += f'''<li class="partie">
   <div class="partie-head"><span class="partie-duree mono">{e(duree)}</span><h3>{e(titre)}</h3></div>
   <div class="partie-body">{c}</div>
@@ -806,6 +855,8 @@ def build():
     retour_memos()
     for s in SEANCES:
         write(f"mdqb/s{s['n']}.html", page_seance(s))
+    import prof_autoeval
+    write("prof/autoeval.html", prof_autoeval.page(GRILLES, SEANCES, NIVEAUX))
     spec = importlib.util.spec_from_file_location("villa_build", os.path.join(ROOT, "villa", "build.py"))
     villa = importlib.util.module_from_spec(spec); spec.loader.exec_module(villa); villa.build()
 

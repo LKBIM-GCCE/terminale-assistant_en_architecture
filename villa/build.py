@@ -15,6 +15,33 @@ import fiches
 from data import PROJET, POLES, PLANNING, ECHANGES, PIECES_PC, PROGRAMME
 import seances_u21, seances_u22, seances_u23
 from syntheses import S as SYNTH
+import encadres as EN
+
+def capable(k, t):
+    """Acquis sous « je suis capable de… » : les savoirs deviennent « Expliquer … »."""
+    return ("Expliquer " + t[0].lower() + t[1:]) if k == "S" else t
+
+# Tâches professionnelles (retour tuteur) : la tâche métier avant l'outil
+TACHES = {
+ ("u22", "Ouvrir le gabarit et paramétrer"): "Démarrer un projet dans les règles de l'agence : gabarit, informations du projet, unités.",
+ ("u22", "Fond de plan, niveaux et quadrillage"): "Poser les références qui serviront à toutes les pièces du permis.",
+ ("u22", "Murs, cloisons et plancher bas"): "Traduire l'esquisse en une maquette fidèle : les surfaces du permis en dépendent.",
+ ("u22", "Relevé de contrôle de la maquette"): "Contrôler sa production avant de la transmettre à l'équipe.",
+ ("u22", "Appliquer les fiches de modification"): "Répondre à une demande du chef de projet en justifiant la solution retenue.",
+ ("u22", "Menuiseries et équipements"): "Définir et repérer chaque baie : façades, descriptif et RE2020 en dépendent.",
+ ("u22", "Contrôle de la maquette"): "Contrôler sa production avant de la transmettre à l'équipe.",
+ ("u22", "Toiture et plafonds"): "Donner au projet un volume conforme au PLU.",
+ ("u22", "Terrain et implantation"): "Implanter la maison sur son terrain et vérifier les reculs imposés.",
+ ("u22", "Plan de masse PC02 et plan du RdC"): "Démontrer à l'instructeur, par des cotes, que l'implantation respecte le PLU.",
+ ("u22", "Façades"): "Montrer à l'instructeur l'aspect extérieur du projet : niveaux, matériaux, teintes.",
+ ("u22", "Coupe sur terrain"): "Montrer l'implantation en hauteur par rapport au terrain naturel.",
+ ("u22", "Pièces et surface de plancher"): "Justifier la surface de plancher déclarée sur le Cerfa.",
+ ("u22", "Mises en page et export"): "Produire des pièces de permis lisibles, identifiables et correctement nommées.",
+ ("u22", "Corrections après contrôle"): "Corriger le dossier d'après le contrôle du pôle urbanisme.",
+ ("u22", "Insertion paysagère PC06 sous Twinmotion"): "Montrer au service instructeur la maison dans son environnement réel.",
+ ("u22", "Détail à main levée"): "Expliquer un point de construction (le seuil de baie) que les plans ne montrent pas.",
+ ("u22", "Rendu du dossier"): "Remettre un dossier complet, vérifié et prêt au dépôt.",
+}
 
 e = html.escape
 MODS = {"u21": seances_u21, "u22": seances_u22, "u23": seances_u23}
@@ -162,13 +189,15 @@ def page_seance(s):
     liste_s = ALL[u]
     parties = ""
     for duree, titre, contenu in s["parties"]:
+        if (u, titre) in TACHES:
+            contenu = EN.tache(TACHES[u, titre]) + contenu
         parties += f'''<li class="partie">
   <div class="partie-head"><span class="partie-duree mono">{e(duree)}</span><h3>{e(titre)}</h3></div>
   <div class="partie-body">{contenu}</div>
 </li>'''
     acq = ""
     for kind, titre in (("S", "Savoirs"), ("F", "Savoir-faire")):
-        lis = "".join(f'<li><label><input type="checkbox" data-store="{s["pid"]}-acq-{i}"> <span>{md(t)}</span></label></li>'
+        lis = "".join(f'<li><label><input type="checkbox" data-store="{s["pid"]}-acq-{i}"> <span>{md(capable(k, t))}</span></label></li>'
                       for i, (k, t) in enumerate(s["acquis"]) if k == kind)
         acq += f'<div><p class="label">{titre}</p><ul class="todo">{lis}</ul></div>'
     synth = bloc_synthese(s)
@@ -205,7 +234,7 @@ def page_seance(s):
 </div></section>
 <section class="wrap section seance-layout">
   <div class="seance-main">
-    <section class="acquis"><h2>À la fin de la séance, je sais…</h2>
+    <section class="acquis"><h2>À la fin de la séance, je suis capable de…</h2>
       <p class="acquis-aide">C'est ce qui sera vérifié. Cochez chaque ligne quand vous en êtes capable.</p>
       <div class="acquis-cols">{acq}</div></section>
     <h2>Déroulé</h2>
