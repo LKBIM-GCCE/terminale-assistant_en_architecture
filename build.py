@@ -87,7 +87,7 @@ COMPETENCES = [
 NOMMAGE = [
     ("Maquette", "TEBAA_MDQB_NOM_Prenom.rvt"),
     ("Export IFC", "TEBAA_MDQB_NOM_Prenom.ifc"),
-    ("Feuilles PDF", "MDQB_NOM_Prenom_P05_Plan-RDC.pdf · MDQB_NOM_Prenom_D01_Reperage-detail.pdf"),
+    ("Feuille PDF", "MDQB_NOM_Prenom_P05_Plan-RDC.pdf"),
     ("Détail à main levée (scan ou photo)", "MDQB_NOM_Prenom_D1_Detail-main-levee.pdf"),
     ("Tableau", "MDQB_NOM_Prenom_S1_Types.csv"),
 ]
@@ -166,7 +166,7 @@ MEMOS = [
      "sous": "Livrer la maquette aux partenaires (BET, entreprises)", "chemin": ["Fichier", "Exporter", "IFC"],
      "seances": [("MDQB S5", "mdqb/s5.html"), ("Villa U22 S5", "villa/u22-s5.html")]},
     {"num": "09", "fichier": "09-export-pdf.html", "titre": "Exporter un plan en PDF",
-     "sous": "Exemple : feuille P05 (A0) et feuille de repérage D01 (A3)", "chemin": ["Fichier", "Exporter", "PDF"],
+     "sous": "Exemple : feuille P05 (A0)", "chemin": ["Fichier", "Exporter", "PDF"],
      "seances": [("MDQB S5", "mdqb/s5.html"), ("Villa U22 S4", "villa/u22-s4.html")]},
 ]
 MEMO = {m["num"]: m for m in MEMOS}
@@ -439,7 +439,7 @@ SEANCES = [
    "prob": "Le dossier est-il prêt à être transmis aux entreprises ?",
    "eval": "Sommative",
    "situation": "L'architecte attend les plans de second œuvre pour le dossier PRO. Vous produisez les plans, les exports et un détail.",
-   "donne": [("mdqb_cartouches", "Familles Revit de cartouche (A0 et A3)"), ("mdqb_depot", "Dossier de dépôt du rendu")],
+   "donne": [("mdqb_cartouches", "Familles Revit de cartouche (A0 et A3)"), ("mdqb_plans", "Feuille D01 : repérage du détail D1 (dossier Plans)"), ("mdqb_depot", "Dossier de dépôt du rendu")],
    "parties": [
      ("75 min", "A · Plans de repérage pour les entreprises",
       ul(["Une seule <b>feuille A0 n° P05 « Plan RDC »</b>, qui regroupe trois vues :",
@@ -461,12 +461,12 @@ SEANCES = [
       EN.guidage_detail("la <b>cloison EI 120</b> entre la circulation-hall et le rangement 2, au droit de l'axe 2 : placez le repère D1 sur la coupe AA et sur le plan.",
                         "la jonction entre la cloison EI 120 (2 × Promatec-H 12 + ossature et isolant 48 + 2 × Promatec-H 12), qui monte jusqu'à la dalle, et <b>deux faux plafonds différents</b> : lames de bois d'un côté (HSFP 2,60 m), BA15 sur ossature de l'autre (HSFP 2,50 m). <b>À compléter</b> : l'ossature, les suspentes et les fixations de chaque plafond, et leur liaison avec la cloison.",
                         "1/10",
-                        ["<b>Dans Revit</b>, feuille A3 n° D01 (cartouche A3) : coupe AA, repérage en plan et vue de détail au 1/10. Elle sert à <b>se repérer</b> : elle n'est pas le détail.",
+                        ["<b>Ressource fournie</b> : la feuille D01 (dossier Plans du Drive) localise le détail sur le plan et sur la coupe AA. Sur sa vue au 1/10, <b>l'ossature et les fixations des plafonds ne sont pas dessinées</b> : c'est à vous de les compléter.",
                          "<b>À main levée</b>, sur papier, au crayon : le détail D1 complet au 1/10, avec cartouche", "Chaque matériau hachuré, désigné, avec son épaisseur",
                          "<b>Les deux ossatures et leurs fixations différenciées</b>", "Couches et hauteurs cotées (HSFP 2,50 et 2,60)", "C'est un <b>premier</b> détail : il sera repris en séquence 2 et en sujet blanc"],
                         DRIVE.get("mdqb_detail_exemple") or None)),
    ],
-   "livrables": ["Feuille P05 · Plan RDC (PDF A0) : plâtrerie n°5, plafond n°6, sols", "Feuille D01 · Repérage du détail (PDF A3)", "Détail D1 à main levée au 1/10 (scan ou photo)", "Maquette .rvt et .ifc"],
+   "livrables": ["Feuille P05 · Plan RDC (PDF A0) : plâtrerie n°5, plafond n°6, sols", "Détail D1 à main levée au 1/10 (scan ou photo)", "Maquette .rvt et .ifc"],
    "check": ["Plans cotés et légendés", "Cartouche complet", "Exports PDF, IFC, RVT nommés", "Détail désigné et coté"],
    },
 ]
@@ -717,7 +717,7 @@ def page_mdqb():
   <div class="note">
     <div class="section-head"><span class="section-num mono">02</span><h2>Ce que vous livrez</h2></div>
     {ul(["Maquette complétée du second œuvre (.rvt + .ifc)", "Feuille P05 (A0) : plan plâtrerie n°5 coté et légendé",
-         "Plan plafond n°6 et repérage des sols (sur la même feuille P05)", "Nomenclatures des pièces et des finitions", "Feuille D01 (A3) : repérage du détail", "Détail D1 à main levée au 1/10"], "deliverables")}
+         "Plan plafond n°6 et repérage des sols (sur la même feuille P05)", "Nomenclatures des pièces et des finitions", "Détail D1 à main levée au 1/10"], "deliverables")}
   </div>
 </section>
 <section class="wrap section">
