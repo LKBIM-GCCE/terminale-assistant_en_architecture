@@ -29,6 +29,7 @@ DRIVE = {
     "mdqb_depot": "https://drive.google.com/drive/folders/17vgysIBmHUOe19bt6wQwBU5UmCSaGpYS?usp=sharing",         # dossier de dépôt des livrables élèves
     "mdqb_cartouche": "",        # modèle de cartouche rempli (PDF) — fourni par Kevin
     "mdqb_cartouches": "https://drive.google.com/drive/folders/1ThHgniPoX8GLsnOI0EEJ1Wh8B_U02dEq?usp=sharing",  # familles Revit de cartouche A0 et A3
+    "mdqb_reperage_d01": "https://drive.google.com/file/d/1BHeRK7oN5nDuECZbbfNdFnpNMvulc6xy/view?usp=sharing",  # feuille D01 : repérage du détail D1 (ressource S5 C)
     "mdqb_detail_exemple": "",   # exemple de détail A3 (PDF) — fourni par Kevin
 }
 
@@ -439,7 +440,7 @@ SEANCES = [
    "prob": "Le dossier est-il prêt à être transmis aux entreprises ?",
    "eval": "Sommative",
    "situation": "L'architecte attend les plans de second œuvre pour le dossier PRO. Vous produisez les plans, les exports et un détail.",
-   "donne": [("mdqb_cartouches", "Familles Revit de cartouche (A0 et A3)"), ("mdqb_plans", "Feuille D01 : repérage du détail D1 (dossier Plans)"), ("mdqb_depot", "Dossier de dépôt du rendu")],
+   "donne": [("mdqb_cartouches", "Familles Revit de cartouche (A0 et A3)"), ("mdqb_reperage_d01", "Feuille D01 : repérage du détail D1 (PDF)"), ("mdqb_depot", "Dossier de dépôt du rendu")],
    "parties": [
      ("75 min", "A · Plans de repérage pour les entreprises",
       ul(["Une seule <b>feuille A0 n° P05 « Plan RDC »</b>, qui regroupe trois vues :",
@@ -461,7 +462,7 @@ SEANCES = [
       EN.guidage_detail("la <b>cloison EI 120</b> entre la circulation-hall et le rangement 2, au droit de l'axe 2 : placez le repère D1 sur la coupe AA et sur le plan.",
                         "la jonction entre la cloison EI 120 (2 × Promatec-H 12 + ossature et isolant 48 + 2 × Promatec-H 12), qui monte jusqu'à la dalle, et <b>deux faux plafonds différents</b> : lames de bois d'un côté (HSFP 2,60 m), BA15 sur ossature de l'autre (HSFP 2,50 m). <b>À compléter</b> : l'ossature, les suspentes et les fixations de chaque plafond, et leur liaison avec la cloison.",
                         "1/10",
-                        ["<b>Ressource fournie</b> : la feuille D01 (dossier Plans du Drive) localise le détail sur le plan et sur la coupe AA. Sur sa vue au 1/10, <b>l'ossature et les fixations des plafonds ne sont pas dessinées</b> : c'est à vous de les compléter.",
+                        ["<b>Ressource fournie</b> : la <a class=\"res-link\" href=\"https://drive.google.com/file/d/1BHeRK7oN5nDuECZbbfNdFnpNMvulc6xy/view?usp=sharing\" target=\"_blank\" rel=\"noopener\">feuille D01</a> localise le détail sur le plan et sur la coupe AA. Sur sa vue au 1/10, <b>l'ossature et les fixations des plafonds ne sont pas dessinées</b> : c'est à vous de les compléter.",
                          "<b>À main levée</b>, sur papier, au crayon : le détail D1 complet au 1/10, avec cartouche", "Chaque matériau hachuré, désigné, avec son épaisseur",
                          "<b>Les deux ossatures et leurs fixations différenciées</b>", "Couches et hauteurs cotées (HSFP 2,50 et 2,60)", "C'est un <b>premier</b> détail : il sera repris en séquence 2 et en sujet blanc"],
                         DRIVE.get("mdqb_detail_exemple") or None)),
