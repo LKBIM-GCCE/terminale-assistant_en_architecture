@@ -452,6 +452,7 @@ SEANCES = [
       + EN.realite_dce(["Le plan n°5 cote <b>le cloisonnement</b> : position et épaisseur des cloisons, portes.",
                         "Le plan n°6 repère <b>les faux plafonds</b> et les HSFP."],
                        "la séquence porte sur le second œuvre ; le clos-couvert est déjà défini et coté par l'architecte. On se concentre sur ce que le lot 07 doit implanter.")
+      + EN.reperage_couleur()
       + methode_memo("07")),
      ("45 min", "B · Des feuilles lisibles et transmissibles",
       ul(["Feuille P05 : <b>A0</b> (cartouche A0 de Revit). Le plan au 1/50 : à cette échelle, le bâtiment (≈ 22 × 21 m) mesure déjà 44 × 42 cm, sans les cotes, les repérages ni le cartouche. Un A3 ne suffit pas.",

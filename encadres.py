@@ -77,3 +77,18 @@ def guidage_detail(lieu, sujet, echelle, attendus, exemple=None):
 </div>
 <p class="label">Méthode pas à pas</p><ol class="list">{"".join(f"<li>{x}</li>" for x in etapes)}</ol>
 {ex}</div>'''
+
+
+def reperage_couleur():
+    """Méthode Revit : plan de repérage en couleur à partir des paramètres des pièces."""
+    etapes = ["<b>Renseigner les pièces</b> : pour chaque pièce, dans Propriétés › Identification, remplir <b>Finition de sol</b> et <b>Finition de plafond</b> avec le nom exact du type (ex. « Carrelage 30x60 », « Lame bois »). Plus rapide : remplir la colonne dans la <b>nomenclature des pièces</b>.",
+              "<b>Préparer la vue</b> : dupliquer la vue du RDC (clic droit › Dupliquer la vue › Dupliquer), la renommer « PLAN PLAFOND N°6 » ou « REPÉRAGE DES SOLS », échelle 1/100, masquer les cotes.",
+              "<b>Placer la légende</b> : Annoter › Remplissage de couleur › <b>Légende</b>, cliquer dans la vue, choisir le type d'espace <b>Pièces</b>.",
+              "<b>Choisir le paramètre</b> : sélectionner la légende › <b>Modifier le schéma</b>. Dupliquer le schéma, le nommer « Repérage plafonds », et dans <b>Couleur</b> choisir <b>Finition de plafond</b> (ou Finition de sol).",
+              "<b>Régler les couleurs</b> : une couleur et un motif par valeur, lisibles une fois imprimés. Donner un <b>titre</b> à la légende (pas « Coloriage par nom des pièces »).",
+              "<b>Contrôler</b> : une pièce sans couleur est une pièce dont le paramètre est vide ou mal écrit. Une faute de frappe crée une deuxième couleur pour le même revêtement."]
+    return f'''<details class="methode"><summary>Méthode · Plan de repérage en couleur (Revit)</summary><div>
+<p>Un plan de repérage dit à l'entreprise <b>quel revêtement va dans quelle pièce</b>. Dans Revit, la couleur ne se dessine pas : elle est <b>calculée à partir d'un paramètre de la pièce</b>. Si l'information est juste dans la maquette, le plan est juste.</p>
+<ol class="list">{"".join(f"<li>{x}</li>" for x in etapes)}</ol>
+<p class="small">Une même information sert trois fois : le plan de repérage, la nomenclature des finitions (S4) et le CCTP.</p>
+</div></details>'''
